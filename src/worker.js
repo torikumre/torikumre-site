@@ -144,6 +144,8 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/contact') {
       if (request.method === 'POST') return contact(request, env);
+      // Safe status check (never shows the key itself): /api/contact?check=1
+      if (url.searchParams.get('check')) return json(200, { keyConnected: !!env.RESEND_API_KEY, keyLooksRight: !!(env.RESEND_API_KEY && String(env.RESEND_API_KEY).startsWith('re_')), from: env.FROM_EMAIL || 'Tori Kumre <hi@torikumre.com>' });
       return json(405, { ok: false, error: 'POST only' });
     }
     return env.ASSETS.fetch(request);
