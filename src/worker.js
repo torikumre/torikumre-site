@@ -27,74 +27,85 @@ function today() {
   return new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'long', month: 'long', day: 'numeric' }).format(new Date());
 }
 
-// "@torikumre" as magnet-letter blocks: one table cell per letter, so it works in every email app.
-function magnets(word, size = 30) {
-  const cells = [...word].map((ch, i) => `<td style="padding:0 2px"><div style="background:${PAL[i % PAL.length]};border:2px solid ${INK};border-radius:8px;box-shadow:2px 3px 0 ${INK};font:900 ${size}px/1 ${FONT};color:${INK};padding:6px 6px 7px;text-align:center;min-width:${Math.round(size * .55)}px">${esc(ch)}</div></td>`).join('');
-  return `<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr>${cells}</tr></table>`;
-}
+const SKY = '#9FC6F7', CLOUD = '#B5C3F0', AURA = '#C6E0FC';
+const HW = "'The Girl Next Door','Bradley Hand','Chalkboard SE','Segoe Print',cursive";
+const BOLD = `-webkit-text-stroke:.9px ${INK};paint-order:stroke fill`;
 
-function stripe() {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>${PAL.map(c => `<td style="height:8px;background:${c};font-size:0;line-height:0">&nbsp;</td>`).join('')}</tr></table>`;
-}
+// The site's pieces, rebuilt for email clients.
+const hl = (t, size = 20, bg = SKY) => `<span style="font:400 ${size}px/1.2 ${HW};${BOLD};color:${INK};background:linear-gradient(${bg},${bg}) 0 88%/100% 48% no-repeat;background-color:transparent;padding:0 3px;letter-spacing:.02em">${t}</span>`;
+const label = (t, size = 30) => `<div style="font:400 ${size}px/1.1 ${HW};-webkit-text-stroke:1.3px ${INK};paint-order:stroke fill;color:${INK};letter-spacing:.02em">${t}</div>`;
+const btn = (href, t, fill = SKY) => `<a href="${href}" style="display:inline-block;background:${fill};color:${INK};border:2px solid ${INK};border-radius:999px;box-shadow:3px 4px 0 ${INK};font:400 19px/1 ${HW};${BOLD};letter-spacing:.02em;text-decoration:none;padding:14px 26px;white-space:nowrap">${t}</a>`;
+const card = inner => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr><td style="background:#ffffff;border:2px solid ${INK};border-radius:16px;box-shadow:3px 4px 0 ${INK};padding:18px 20px">${inner}</td></tr></table>`;
+const P = (t, mb = 14) => `<p style="margin:0 0 ${mb}px;font:400 18px/1.6 ${FONT};color:${INK}">${t}</p>`;
+const squiggle = `<img src="${SITE}/email-squiggle.png" width="300" alt="" style="display:block;width:300px;max-width:100%;height:auto;border:0;margin:0 auto">`;
 
 function shell(inner, preheader = '') {
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700;900&family=The+Girl+Next+Door&display=swap" rel="stylesheet"></head>
-<body style="margin:0;padding:0;background:${CREAM}">
-<div style="display:none;max-height:0;overflow:hidden">${esc(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CREAM}"><tr><td align="center" style="padding:28px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:2.5px solid ${INK};border-radius:20px;overflow:hidden">
-<tr><td>${stripe()}</td></tr>
-<tr><td align="center" style="padding:24px 28px 0"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="280" alt="victoria" style="display:block;width:280px;max-width:100%;height:auto;border:0"></a></td></tr>
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600;700&family=The+Girl+Next+Door&display=swap" rel="stylesheet">
+<style>@media (max-width:480px){.px{padding-left:20px!important;padding-right:20px!important}.h1{font-size:30px!important}}</style></head>
+<body style="margin:0;padding:0;background:${CREAM};-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden">${esc(preheader)}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CREAM}"><tr><td align="center" style="padding:0 0 8px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+<tr><td class="px" style="padding:22px 28px 0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td style="font:400 18px/1 ${HW};color:${INK};letter-spacing:.02em">creating 25/8</td>
+<td align="right"><a href="${SITE}/#contact" style="display:inline-block;background:${SKY};color:${INK};border:2px solid ${INK};border-radius:999px;font:400 16px/1 ${HW};letter-spacing:.02em;text-decoration:none;padding:8px 16px">Msg me</a></td>
+</tr></table></td></tr>
+<tr><td align="center" style="padding:26px 28px 6px"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="250" alt="victoria" style="display:block;width:250px;max-width:80%;height:auto;border:0"></a></td></tr>
 ${inner}
-<tr><td style="border-top:2px dashed ${LINE};padding:20px 28px 24px">
-<div style="font:400 17px/1.4 ${HAND};color:${INK}">creating <b>25/8</b></div>
-<div style="font:13px/1.7 ${FONT};color:${MUTED};margin-top:6px"><a href="${SITE}" style="color:${MUTED}">torikumre.com</a> &middot; <a href="https://instagram.com/torikumre" style="color:${MUTED}">@torikumre</a> &middot; Monterey Bay, CA</div>
+<tr><td class="px" align="center" style="padding:30px 28px 8px">${squiggle}</td></tr>
+<tr><td class="px" align="center" style="padding:6px 28px 34px">
+<div style="font:400 18px/1.6 ${HW};color:${INK};letter-spacing:.02em">see more on my <a href="https://instagram.com/torikumre" style="color:${INK};text-decoration:none;border-bottom:2px solid ${SKY};${BOLD}">Instagram @torikumre</a></div>
+<div style="font:400 13px/1.8 ${FONT};color:${MUTED};margin-top:8px"><a href="${SITE}" style="color:${MUTED};text-decoration:none">torikumre.com</a> &middot; Monterey Bay, CA</div>
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
 
 // Confirmation that goes back to the person who wrote in.
 function thanksHtml(first, message, date) {
-  const quote = message ? `<tr><td style="padding:0 28px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CREAM};border-radius:14px"><tr><td style="padding:16px 18px">
-<div style="font:700 11px/1 ${FONT};letter-spacing:.16em;color:${MUTED};margin-bottom:8px">WHAT YOU SENT</div>
-<div style="font:15px/1.6 ${FONT};color:${INK};white-space:pre-wrap">${esc(message.length > 600 ? message.slice(0, 600) + '…' : message)}</div></td></tr></table></td></tr>` : '';
+  const quote = message ? `<tr><td class="px" style="padding:6px 28px 4px">${card(`
+<div style="font:400 17px/1 ${HW};${BOLD};color:${INK};letter-spacing:.02em;margin-bottom:10px">what u sent</div>
+<div style="font:400 16px/1.6 ${FONT};color:${INK};white-space:pre-wrap">${esc(message.length > 600 ? message.slice(0, 600) + '…' : message)}</div>`)}</td></tr>` : '';
   return shell(`
-<tr><td style="padding:26px 28px 0">
-<div style="font:700 11px/1.4 ${FONT};letter-spacing:.16em;color:${PAL[0]}">MSG RECEIVED &middot; ${esc(date).toUpperCase()}</div>
-<div style="font:400 32px/1.15 ${FONT};color:${INK};margin:14px 0 4px">Hi hi, <span style="font-weight:200">${esc(first)}.</span></div>
-<div style="font:400 22px/1.3 ${HAND};color:${INK}">from <b>@torikumre</b></div>
-</td></tr>
-<tr><td style="padding:22px 28px 18px">
-<p style="margin:0 0 14px;font:16px/1.65 ${FONT};color:${INK}">Got ur msg, thank u for reaching out. I read every single one myself, no bots, n I'll write back soon.</p>
-<p style="margin:0;font:16px/1.65 ${FONT};color:${INK}">In the meantime, come say hi on IG. That's where the <span style="background:${PAL[3]};padding:0 4px;font:700 18px/1 ${HAND}">behind the scenes</span> lives.</p>
+<tr><td class="px" style="padding:18px 28px 0">
+<div style="font:400 16px/1.4 ${HW};color:${INK};letter-spacing:.02em;margin-bottom:10px">msg received &middot; ${esc(date.toLowerCase())}</div>
+<div class="h1" style="font:200 34px/1.15 ${FONT};color:${INK};letter-spacing:-.02em;margin:0 0 18px">Hi hi, ${hl(esc(first) + '.', 34)}</div>
+${P(`Got ur msg, thank u for reaching out. I ${hl('read every single one', 19, AURA)} myself, no bots, n I'll write back soon.`)}
+${P(`In the meantime, come say hi on IG. That's where the ${hl('behind the scenes', 19)} lives.`, 6)}
 </td></tr>
 ${quote}
-<tr><td style="padding:18px 28px 28px">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding:0 10px 10px 0"><a href="https://instagram.com/torikumre" style="display:inline-block;background:${PAL[1]};color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px;white-space:nowrap">@torikumre on IG &rarr;</a></td>
-</tr><tr><td><a href="${SITE}" style="display:inline-block;background:#ffffff;color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px;white-space:nowrap">back 2 the site</a></td>
-</tr></table>
+<tr><td class="px" style="padding:24px 28px 0">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding:0 0 14px">${btn('https://instagram.com/torikumre', `follow @torikumre on IG &#8599;`)}</td></tr>
+<tr><td>${btn(SITE, 'back 2 the site &rarr;', '#ffffff')}</td></tr></table>
 </td></tr>
-<tr><td style="padding:0 28px 26px" align="center">
-<table role="presentation" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #eee;box-shadow:0 10px 24px rgba(0,0,0,.08)"><tr><td style="padding:10px 10px 6px">
+<tr><td align="center" style="padding:34px 28px 0">
+<div style="width:96px;height:24px;background:${CLOUD};margin:0 auto -12px;position:relative;transform:rotate(-3deg);opacity:.9"></div>
+<table role="presentation" cellpadding="0" cellspacing="0" style="background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 14px 30px rgba(0,0,0,.12);transform:rotate(-2deg)"><tr><td style="padding:10px 10px 8px">
 <img src="${SITE}/assets/peace.jpg" width="220" alt="Tori throwing a peace sign" style="display:block;width:220px;height:auto;border:0">
-<div style="font:400 18px/1.4 ${HAND};color:${INK};text-align:center;padding:8px 0 4px">talk soon ✌︎</div></td></tr></table>
+<div style="font:400 19px/1.1 ${HW};color:${INK};text-align:center;letter-spacing:.02em;padding:10px 4px 4px">peace + love</div></td></tr></table>
 </td></tr>
-<tr><td align="right" style="padding:0 28px 18px"><img src="${SITE}/email-duck.png" width="88" alt="" style="display:inline-block;width:88px;height:auto;border:0"></td></tr>`, `Got ur msg, ${first}. I'll write back soon.`);
+<tr><td class="px" style="padding:26px 28px 0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+<td style="vertical-align:bottom">${label('talk soon,', 28)}${label('tori', 34)}</td>
+<td align="right" style="vertical-align:bottom"><img src="${SITE}/email-duck.png" width="86" alt="" style="display:block;width:86px;height:auto;border:0"></td>
+</tr></table></td></tr>`, `Got ur msg, ${first}. I read every single one myself n I'll write back soon.`);
 }
 
 // Notification that lands in Tori's inbox.
 function noteHtml(name, email, message) {
-  const rows = [['Name', name], ['Email', email], ['Msg', message || '(no message)']]
-    .map(([k, v]) => `<tr><td style="padding:9px 16px 9px 0;font:700 11px/1.4 ${FONT};letter-spacing:.14em;text-transform:uppercase;color:${MUTED};vertical-align:top;white-space:nowrap">${k}</td><td style="padding:9px 0;font:15px/1.6 ${FONT};color:${INK};white-space:pre-wrap">${esc(v)}</td></tr>`).join('');
+  const row = (k, v, last) => `<tr><td style="padding:${last ? '10px 0 0' : '10px 0'};${last ? '' : `border-bottom:2px dashed ${AURA};`}">
+<div style="font:400 16px/1 ${HW};${BOLD};color:${INK};letter-spacing:.02em;margin-bottom:6px">${k}</div>
+<div style="font:400 16px/1.6 ${FONT};color:${INK};white-space:pre-wrap;word-break:break-word">${v}</div></td></tr>`;
+  const first = esc(name.split(' ')[0]);
   return shell(`
-<tr><td style="padding:26px 28px 6px">
-<div style="font:700 11px/1.4 ${FONT};letter-spacing:.16em;color:${PAL[0]}">TORIKUMRE.COM &middot; MSG ME</div>
-<div style="font:400 28px/1.15 ${FONT};color:${INK};margin:12px 0 0">New msg from <span style="font-weight:900;background:${PAL[3]};padding:0 4px">${esc(name)}</span></div>
+<tr><td class="px" style="padding:18px 28px 0">
+<div style="font:400 16px/1.4 ${HW};color:${INK};letter-spacing:.02em;margin-bottom:10px">torikumre.com &middot; msg me</div>
+<div class="h1" style="font:200 34px/1.15 ${FONT};color:${INK};letter-spacing:-.02em;margin:0 0 20px">New msg from ${hl(esc(name), 34)}</div>
+${card(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row('ur name', esc(name))}${row('ur email', `<a href="mailto:${esc(email)}" style="color:${INK}">${esc(email)}</a>`)}${row('ur msg', esc(message || '(no message)'), true)}</table>`)}
 </td></tr>
-<tr><td style="padding:14px 28px 8px"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${rows}</table></td></tr>
-<tr><td style="padding:10px 28px 26px"><a href="mailto:${esc(email)}" style="display:inline-block;background:${PAL[1]};color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px">reply 2 ${esc(name.split(' ')[0])} &rarr;</a>
-<div style="font:13px/1.6 ${FONT};color:${MUTED};margin-top:10px">Or just hit reply. It goes straight to them.</div></td></tr>`, `${name}: ${message.slice(0, 80)}`);
+<tr><td class="px" style="padding:26px 28px 0">${btn(`mailto:${esc(email)}`, `reply 2 ${first} &rarr;`)}
+<div style="font:400 14px/1.6 ${FONT};color:${MUTED};margin-top:14px">Or just hit reply. It goes straight to them.</div></td></tr>`, `${name}: ${message.slice(0, 80)}`);
 }
 
 async function contact(request, env) {
