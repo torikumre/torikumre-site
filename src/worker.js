@@ -49,8 +49,7 @@ function shell(inner, preheader = '') {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 <tr><td class="px" style="padding:20px 24px 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td width="34" style="vertical-align:middle"><img src="${SITE}/email-clock.png" width="26" height="26" alt="" style="display:block;width:26px;height:26px;border:0"></td>
-<td style="vertical-align:middle;font:400 18px/1 ${HW};color:${INK};letter-spacing:.02em">${esc(today().toLowerCase())}</td>
+<td style="vertical-align:middle;font:400 19px/1 ${HW};color:${INK};letter-spacing:.02em">${(() => { const [wd, ...rest] = today().toLowerCase().split(', '); return `<b style="font-weight:400;${BOLD}">${esc(wd)}</b>${rest.length ? ', ' + esc(rest.join(', ')) : ''}`; })()}</td>
 </tr></table></td></tr>
 <tr><td class="px" style="padding:22px 24px 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
