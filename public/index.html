@@ -250,6 +250,9 @@ img.peek{vertical-align:-14px}
 .arow{padding:84px 0 64px!important}
 .lblrow{column-gap:30px!important;row-gap:22px!important}
 @media (max-width:600px){.wk.l,.wk.r{--ox:0%!important}.arow svg.draw{width:min(120px,26vw)!important}}
+.arow svg.draw{width:min(190px,42vw)!important}
+@media (max-width:600px){.arow svg.draw{width:min(150px,36vw)!important}}
+@media (max-width:360px){.arow svg.draw{width:30vw!important}}
 @keyframes idle{0%,100%{translate:0 0;rotate:0deg}30%{translate:0 -1.5px;rotate:-1.2deg}70%{translate:0 -1px;rotate:1.2deg}}
 @keyframes hop{0%,100%{translate:0 0;transform:scale(1,1)}20%{transform:scale(1.08,.9)}45%{translate:0 -16px;transform:scale(.95,1.06)}70%{translate:0 0;transform:scale(1.06,.93)}}
 @keyframes shake{0%,100%{rotate:0deg}15%{rotate:-9deg}35%{rotate:8deg}55%{rotate:-6deg}75%{rotate:4deg}}
@@ -818,7 +821,7 @@ class Component extends DCLogic {
     document.addEventListener('pointerdown', this._farm); document.addEventListener('animationend', this._farmEnd);
     this._wk = () => { cancelAnimationFrame(this._wkF); this._wkF = requestAnimationFrame(() => {
       const vh = innerHeight;
-      document.querySelectorAll('svg.draw').forEach(sv => { const r = sv.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const q = Math.min(1, Math.max(0, (vh * .92 - r.top) / (r.height + vh * .3))); const pth = sv.querySelector('path'); if (pth) pth.style.strokeDashoffset = (1 - q).toFixed(3); });
+      document.querySelectorAll('svg.draw').forEach(sv => { const r = sv.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const q = Math.min(1, Math.max(0, (vh - r.top) / (vh * .75))); const pth = sv.querySelector('path'); if (pth) pth.style.strokeDashoffset = (1 - q).toFixed(3); });
       document.querySelectorAll('.wk').forEach(w => {
         const box = w.parentElement.getBoundingClientRect(); if (box.bottom < -200 || box.top > vh + 200) return;
         const p = Math.min(1, Math.max(0, (vh * .9 - box.top) / (vh * .75)));
