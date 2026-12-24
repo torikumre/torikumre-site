@@ -44,7 +44,7 @@ h1,h2,h3{font-family:'Montserrat',sans-serif;font-weight:200!important;letter-sp
 .chip{font:inherit;font-size:var(--S);font-weight:700;padding:10px 16px;min-height:44px;border-radius:999px;border:2px solid #1F2A5C;background:#fff;color:#1F2A5C;cursor:pointer}.chip[aria-pressed=true]{background:#1F2A5C;color:#fff}
 .stem{position:absolute;bottom:118px;width:5px;margin-left:-2px;background:#1F2A5C;border-radius:3px;transform-origin:bottom center;animation:grow .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes grow{from{transform:rotate(var(--rot)) scaleY(0)}}.bl{position:absolute;top:0;left:50%;border-radius:50%;border:4px solid #1F2A5C;transform:translate(-50%,-50%)}.bl::after{content:'';position:absolute;inset:32%;border-radius:50%;background:#9FC6F7;border:2px solid #1F2A5C}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes rv{from{opacity:0;transform:translateY(40px)}}@keyframes hl{from{background-size:0% 48%}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw path{stroke-dashoffset:0!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .bcol{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:16px;margin-bottom:20px}.bcol>.msc,.bcol>.mbc{height:100%;box-sizing:border-box}.msc{display:flex;flex-direction:column}.msc>div:first-child{flex:1}.msbtn,.mblink{justify-self:start;align-self:start}.msc{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;border:1px solid #111;border-radius:3px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.10);text-align:left}
 .msc .eb{font-size:11px;line-height:1.4;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#686868}
 .msc .sf{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.035em;line-height:1.08}
@@ -280,8 +280,9 @@ header a.btn{white-space:nowrap;font-size:15px!important;padding:8px 16px!import
 
 /* pencil lines draw themselves once they scroll into view (works on every phone) */
 svg.draw path{animation:none!important;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .12s linear}
-svg.draw.on path{stroke-dashoffset:0}
-@media (prefers-reduced-motion:reduce){svg.draw path{stroke-dashoffset:0;transition:none}}
+svg.draw.on path:not([style]){stroke-dashoffset:1}
+
+
 svg.draw{margin-bottom:24px!important}
 [aria-label="It's all possible, okay?"]{-webkit-text-stroke:1.3px currentColor;paint-order:stroke fill;line-height:1.25!important;margin-top:18px!important}
 
@@ -821,7 +822,7 @@ class Component extends DCLogic {
     document.addEventListener('pointerdown', this._farm); document.addEventListener('animationend', this._farmEnd);
     this._wk = () => { cancelAnimationFrame(this._wkF); this._wkF = requestAnimationFrame(() => {
       const vh = innerHeight;
-      document.querySelectorAll('svg.draw').forEach(sv => { const r = sv.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const q = Math.min(1, Math.max(0, (vh - r.top) / (vh * .75))); const pth = sv.querySelector('path'); if (pth) pth.style.strokeDashoffset = (1 - q).toFixed(3); });
+      document.querySelectorAll('svg.draw').forEach(sv => { const r = sv.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return; const q = Math.pow(Math.min(1, Math.max(0, (vh - r.top) / (vh * .75))), 1.6); const pth = sv.querySelector('path'); if (pth) pth.style.strokeDashoffset = (1 - q).toFixed(3); });
       document.querySelectorAll('.wk').forEach(w => {
         const box = w.parentElement.getBoundingClientRect(); if (box.bottom < -200 || box.top > vh + 200) return;
         const p = Math.min(1, Math.max(0, (vh * .9 - box.top) / (vh * .75)));
@@ -845,7 +846,7 @@ class Component extends DCLogic {
         w.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(1) + 'deg) scale(' + sx.toFixed(2) + ',' + sy.toFixed(2) + ')';
       });
     }); };
-    addEventListener('scroll', this._wk, { passive: true }); addEventListener('resize', this._wk); setTimeout(this._wk, 300); setTimeout(this._wk, 1500);
+    addEventListener('scroll', this._wk, { passive: true }); addEventListener('resize', this._wk); setTimeout(this._wk, 300); setTimeout(this._wk, 1500); this._wkI = setInterval(this._wk, 200);
     this.cfStarted = Date.now();
     if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this._ck = (e) => { const t = e.target; if (!t.closest || t.closest('button, a, input, textarea, select, svg, video, [contenteditable], .no-cf, .farm, .peek, .wk')) return; this.burst(e.clientX, e.clientY); };
