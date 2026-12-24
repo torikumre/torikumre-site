@@ -7,7 +7,7 @@
 <meta name="description" content="Dancer, choreographer, director, cinematographer, designer, closer, founder, gardener, creative problem solver. Monterey Bay.">
 <meta name="theme-color" content="#F3F9FE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;600;700;900&family=Caveat:wght@600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;600;700;900&family=Caveat:wght@600&family=The+Girl+Next+Door&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400;700;900&family=The+Girl+Next+Door&display=swap" rel="stylesheet">
 <style>[data-ev-click]{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{--L:clamp(32px,4.6vw,44px);--M:18px;--S:14px}.lbl{font-weight:900!important;letter-spacing:-.035em!important;text-transform:lowercase}h1,h2,h3{line-height:1.12!important}
 body{margin:0;background:#F3F9FE;overflow-x:hidden}
@@ -132,6 +132,31 @@ button.box{-webkit-appearance:none;appearance:none;border:0;font-family:inherit;
 .cband{height:66px;margin:56px 0 8px;background:url(assets/clouds.png) 0 100%/auto 66px repeat-x;image-rendering:pixelated;image-rendering:crisp-edges;opacity:.95}
 @media (prefers-reduced-motion:no-preference){.cband{animation:drift 60s linear infinite}}
 @keyframes drift{to{background-position-x:-768px}}
+
+/* only thin + regular Montserrat, everything bold becomes handwriting */
+:root{--hw:'The Girl Next Door','Montserrat',cursive}
+.lbl,.cfl,.cferr,.ctl button,.cnt span,.gz .chip,.dz .chip,h1 .hl,h2 .hl,h3 .hl,.ol,.mq,.mq *,.disp,.hl,b,strong,button,.btn,.chip,.cnt b,.stk,.tg-hw,
+[style*="font-weight: 500"]:not(h1):not(h2):not(h3),[style*="font-weight: 600"]:not(h1):not(h2):not(h3),[style*="font-weight: 700"]:not(h1):not(h2):not(h3),[style*="font-weight: 800"]:not(h1):not(h2):not(h3),[style*="font-weight: 900"]:not(h1):not(h2):not(h3),[style*="font-weight:600"]:not(h1):not(h2):not(h3),[style*="font-weight:700"]:not(h1):not(h2):not(h3),[style*="font-weight:800"]:not(h1):not(h2):not(h3),[style*="font-weight:900"]:not(h1):not(h2):not(h3)
+{font-family:var(--hw)!important;font-weight:400!important;font-style:normal!important;letter-spacing:.02em!important;font-size-adjust:.72}
+
+.msc,.msc *{font-family:Arial,Helvetica,sans-serif!important}
+.msc .sf,.msc .sf *{font-family:Georgia,'Times New Roman',serif!important;font-weight:700!important}
+.msc .sf em{font-weight:600!important}
+.msc .eb{font-weight:600!important}
+.mbc,.mbc *{font-family:'Montserrat',sans-serif!important}
+.mbc .mbh{font-weight:700!important}.mbc .wm b{font-weight:700!important}.mbc .tg{font-weight:600!important}
+.mbc .stp{font-weight:700!important}.mbc .stp i{font-family:'Caveat',cursive!important;font-weight:600!important}
+.msbtn{font-family:Arial,Helvetica,sans-serif!important;font-weight:600!important}
+.mblink{font-family:'Montserrat',sans-serif!important;font-weight:600!important}
+
+/* handwriting everywhere except thin headings, body paragraphs and the brand cards */
+.hand,figcaption,figcaption *,.tog,.tog *,nav a,nav button,a.btn,a.btn *,label,input,textarea,input::placeholder,textarea::placeholder,
+.cfdone,.cfdone *,.stk,.stme figcaption,.gz *:not(svg):not(svg *),.dz *:not(svg):not(svg *),.ctl,.ctl *,.cfact *,
+section p.hand,[class*="cap"]
+{font-family:var(--hw)!important;font-style:normal!important;letter-spacing:.02em!important}
+.hand,figcaption,label,.ctl span,.gz p,.dz p{font-size-adjust:.72}
+input,textarea{font-size-adjust:.66}
+.msc *,.mbc *{font-size-adjust:none!important}
 </style><style>
 body{margin:0}
 .hero{text-align:left;padding:10px 0 0;user-select:none;-webkit-user-select:none}
@@ -155,6 +180,24 @@ body{margin:0}
 @media (prefers-reduced-motion:reduce){.mag{animation:none!important;transition:none!important}}
 .hh{font-family:'Montserrat',sans-serif;font-size:var(--L,clamp(32px,4.6vw,44px));line-height:1.1;color:#1F2A5C;margin:0 0 .35em;text-align:left}.h1s{font-weight:400}.h2s{font-weight:200}
 .row{font-size:min(150px,calc((min(100vw, 1000px) - 44px) / 6.9))!important}
+
+/* only thin + regular Montserrat, everything bold becomes handwriting */
+:root{--hw:'The Girl Next Door','Montserrat',cursive}
+.lbl,.cfl,.cferr,.ctl button,.cnt span,.gz .chip,.dz .chip,h1 .hl,h2 .hl,h3 .hl,.ol,.mq,.mq *,.disp,.hl,b,strong,button,.btn,.chip,.cnt b,.stk,.tg-hw,
+[style*="font-weight: 500"]:not(h1):not(h2):not(h3),[style*="font-weight: 600"]:not(h1):not(h2):not(h3),[style*="font-weight: 700"]:not(h1):not(h2):not(h3),[style*="font-weight: 800"]:not(h1):not(h2):not(h3),[style*="font-weight: 900"]:not(h1):not(h2):not(h3),[style*="font-weight:600"]:not(h1):not(h2):not(h3),[style*="font-weight:700"]:not(h1):not(h2):not(h3),[style*="font-weight:800"]:not(h1):not(h2):not(h3),[style*="font-weight:900"]:not(h1):not(h2):not(h3)
+{font-family:var(--hw)!important;font-weight:400!important;font-style:normal!important;letter-spacing:.02em!important;font-size-adjust:.72}
+.mag{font-family:var(--hw)!important;font-weight:400!important;-webkit-text-stroke:.045em #1F2A5C!important;paint-order:stroke fill;text-shadow:.03em .045em 0 #1F2A5C!important;letter-spacing:.01em;font-size-adjust:none}
+.row{font-size:min(170px,calc((min(100vw, 1000px) - 44px) / 5.6))!important;gap:0 .2em!important}
+.hh .h1s{font-weight:400}
+
+/* handwriting everywhere except thin headings, body paragraphs and the brand cards */
+.hand,figcaption,figcaption *,.tog,.tog *,nav a,nav button,a.btn,a.btn *,label,input,textarea,input::placeholder,textarea::placeholder,
+.cfdone,.cfdone *,.stk,.stme figcaption,.gz *:not(svg):not(svg *),.dz *:not(svg):not(svg *),.ctl,.ctl *,.cfact *,
+section p.hand,[class*="cap"]
+{font-family:var(--hw)!important;font-style:normal!important;letter-spacing:.02em!important}
+.hand,figcaption,label,.ctl span,.gz p,.dz p{font-size-adjust:.72}
+input,textarea{font-size-adjust:.66}
+.msc *,.mbc *{font-size-adjust:none!important}
 </style><style>
 body{margin:0}
 .sb{position:relative;height:680px;max-width:1000px;margin:0 auto;touch-action:pan-y}
@@ -168,6 +211,21 @@ body{margin:0}
 @media (max-width:900px){.sb{height:1080px}.stk{left:var(--mx);top:var(--my);font-size:14px;padding:7px 12px 9px;box-shadow:2px 3px 0 #1F2A5C}.stme{width:58%;max-width:340px;top:15%}}
 @media (max-width:420px){.stk{left:calc(var(--mx) * .4 + 30%);font-size:min(14px,3.9vw)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* only thin + regular Montserrat, everything bold becomes handwriting */
+:root{--hw:'The Girl Next Door','Montserrat',cursive}
+.lbl,.cfl,.cferr,.ctl button,.cnt span,.gz .chip,.dz .chip,h1 .hl,h2 .hl,h3 .hl,.ol,.mq,.mq *,.disp,.hl,b,strong,button,.btn,.chip,.cnt b,.stk,.tg-hw,
+[style*="font-weight: 500"]:not(h1):not(h2):not(h3),[style*="font-weight: 600"]:not(h1):not(h2):not(h3),[style*="font-weight: 700"]:not(h1):not(h2):not(h3),[style*="font-weight: 800"]:not(h1):not(h2):not(h3),[style*="font-weight: 900"]:not(h1):not(h2):not(h3),[style*="font-weight:600"]:not(h1):not(h2):not(h3),[style*="font-weight:700"]:not(h1):not(h2):not(h3),[style*="font-weight:800"]:not(h1):not(h2):not(h3),[style*="font-weight:900"]:not(h1):not(h2):not(h3)
+{font-family:var(--hw)!important;font-weight:400!important;font-style:normal!important;letter-spacing:.02em!important;font-size-adjust:.72}
+
+/* handwriting everywhere except thin headings, body paragraphs and the brand cards */
+.hand,figcaption,figcaption *,.tog,.tog *,nav a,nav button,a.btn,a.btn *,label,input,textarea,input::placeholder,textarea::placeholder,
+.cfdone,.cfdone *,.stk,.stme figcaption,.gz *:not(svg):not(svg *),.dz *:not(svg):not(svg *),.ctl,.ctl *,.cfact *,
+section p.hand,[class*="cap"]
+{font-family:var(--hw)!important;font-style:normal!important;letter-spacing:.02em!important}
+.hand,figcaption,label,.ctl span,.gz p,.dz p{font-size-adjust:.72}
+input,textarea{font-size-adjust:.66}
+.msc *,.mbc *{font-size-adjust:none!important}
 </style><style>
 body{margin:0}
 .dz{font-family:'Montserrat',system-ui,sans-serif;color:#1F2A5C;text-align:center}
@@ -187,6 +245,21 @@ body{margin:0}
 .dz .chip{font-size:12px;padding:6px 10px;min-height:32px;border-width:2px}
 .dz .hand{font-size:13px!important;margin-top:8px!important}
 }
+
+/* only thin + regular Montserrat, everything bold becomes handwriting */
+:root{--hw:'The Girl Next Door','Montserrat',cursive}
+.lbl,.cfl,.cferr,.ctl button,.cnt span,.gz .chip,.dz .chip,h1 .hl,h2 .hl,h3 .hl,.ol,.mq,.mq *,.disp,.hl,b,strong,button,.btn,.chip,.cnt b,.stk,.tg-hw,
+[style*="font-weight: 500"]:not(h1):not(h2):not(h3),[style*="font-weight: 600"]:not(h1):not(h2):not(h3),[style*="font-weight: 700"]:not(h1):not(h2):not(h3),[style*="font-weight: 800"]:not(h1):not(h2):not(h3),[style*="font-weight: 900"]:not(h1):not(h2):not(h3),[style*="font-weight:600"]:not(h1):not(h2):not(h3),[style*="font-weight:700"]:not(h1):not(h2):not(h3),[style*="font-weight:800"]:not(h1):not(h2):not(h3),[style*="font-weight:900"]:not(h1):not(h2):not(h3)
+{font-family:var(--hw)!important;font-weight:400!important;font-style:normal!important;letter-spacing:.02em!important;font-size-adjust:.72}
+
+/* handwriting everywhere except thin headings, body paragraphs and the brand cards */
+.hand,figcaption,figcaption *,.tog,.tog *,nav a,nav button,a.btn,a.btn *,label,input,textarea,input::placeholder,textarea::placeholder,
+.cfdone,.cfdone *,.stk,.stme figcaption,.gz *:not(svg):not(svg *),.dz *:not(svg):not(svg *),.ctl,.ctl *,.cfact *,
+section p.hand,[class*="cap"]
+{font-family:var(--hw)!important;font-style:normal!important;letter-spacing:.02em!important}
+.hand,figcaption,label,.ctl span,.gz p,.dz p{font-size-adjust:.72}
+input,textarea{font-size-adjust:.66}
+.msc *,.mbc *{font-size-adjust:none!important}
 </style><style>
 :root{--L:clamp(32px,4.6vw,44px);--M:18px;--S:14px}.lbl{-webkit-text-stroke:1.3px currentColor;paint-order:stroke fill}h1,h2,h3{line-height:1.12!important}
 body{margin:0}
@@ -195,6 +268,21 @@ body{margin:0}
 .gz .dot{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;transition:transform .2s}.gz .dot:hover{transform:scale(1.12)}
 .gz .hand{font-family:'Montserrat',sans-serif}
 .gz textarea{font:inherit;font-size:var(--M);width:100%;min-height:90px;padding:12px 14px;border:2.5px solid #1F2A5C;border-radius:16px;box-sizing:border-box;resize:vertical}
+
+/* only thin + regular Montserrat, everything bold becomes handwriting */
+:root{--hw:'The Girl Next Door','Montserrat',cursive}
+.lbl,.cfl,.cferr,.ctl button,.cnt span,.gz .chip,.dz .chip,h1 .hl,h2 .hl,h3 .hl,.ol,.mq,.mq *,.disp,.hl,b,strong,button,.btn,.chip,.cnt b,.stk,.tg-hw,
+[style*="font-weight: 500"]:not(h1):not(h2):not(h3),[style*="font-weight: 600"]:not(h1):not(h2):not(h3),[style*="font-weight: 700"]:not(h1):not(h2):not(h3),[style*="font-weight: 800"]:not(h1):not(h2):not(h3),[style*="font-weight: 900"]:not(h1):not(h2):not(h3),[style*="font-weight:600"]:not(h1):not(h2):not(h3),[style*="font-weight:700"]:not(h1):not(h2):not(h3),[style*="font-weight:800"]:not(h1):not(h2):not(h3),[style*="font-weight:900"]:not(h1):not(h2):not(h3)
+{font-family:var(--hw)!important;font-weight:400!important;font-style:normal!important;letter-spacing:.02em!important;font-size-adjust:.72}
+
+/* handwriting everywhere except thin headings, body paragraphs and the brand cards */
+.hand,figcaption,figcaption *,.tog,.tog *,nav a,nav button,a.btn,a.btn *,label,input,textarea,input::placeholder,textarea::placeholder,
+.cfdone,.cfdone *,.stk,.stme figcaption,.gz *:not(svg):not(svg *),.dz *:not(svg):not(svg *),.ctl,.ctl *,.cfact *,
+section p.hand,[class*="cap"]
+{font-family:var(--hw)!important;font-style:normal!important;letter-spacing:.02em!important}
+.hand,figcaption,label,.ctl span,.gz p,.dz p{font-size-adjust:.72}
+input,textarea{font-size-adjust:.66}
+.msc *,.mbc *{font-size-adjust:none!important}
 </style>
 </head>
 <body>
