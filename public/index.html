@@ -63,10 +63,12 @@ h1,h2,h3{font-family:'Montserrat',sans-serif;font-weight:200!important;letter-sp
 .cf{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:30;animation:cf .75s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes cf{to{translate:var(--dx) var(--dy);rotate:var(--dr);opacity:0;scale:.4}}
 @media (prefers-reduced-motion:no-preference){
-.pol{transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
-.pol:hover{transform:perspective(700px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg)) scale(1.05)!important}
-.pol::before{transition:rotate .3s,scale .3s}
-.pol:hover::before{rotate:6deg;scale:1.1 1}
+.pol{transition:transform .9s cubic-bezier(.22,1,.36,1),box-shadow .9s cubic-bezier(.22,1,.36,1)}
+.pol:hover{transform:rotate(0deg) scale(1.02)!important;box-shadow:0 1px 2px rgba(0,0,0,.06),0 26px 44px rgba(0,0,0,.14);z-index:2}
+.pol::before{transition:rotate .9s cubic-bezier(.22,1,.36,1),translate .9s cubic-bezier(.22,1,.36,1)}
+.pol:hover::before{rotate:-1deg;translate:0 -3px}
+.pol img,.pol video{transition:filter .9s cubic-bezier(.22,1,.36,1)}
+.pol:hover img,.pol:hover video{filter:saturate(1.12) brightness(1.03)}
 @supports (animation-timeline:view()){.pol{animation:polin linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
 @keyframes polin{from{translate:0 46px}}
 .hl{display:inline-block;transition:scale .25s cubic-bezier(.3,1.8,.5,1),rotate .25s}
@@ -514,9 +516,7 @@ class Component extends DCLogic {
   burst(x, y) { const cols = ['#FFA585','#FFB18A','#FFBD8E','#FFC993','#FFD597','#FFE19C','#FFEDA0']; for (let i = 0; i < 10; i++) { const d = document.createElement('i'); d.className = 'cf'; const a = Math.random() * Math.PI * 2, r = 40 + Math.random() * 60; d.style.cssText = 'left:' + (x - 4) + 'px;top:' + (y - 4) + 'px;background:' + cols[i % 7] + ';--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r + 30) + 'px;--dr:' + Math.round(Math.random() * 540 - 270) + 'deg;border-radius:' + (i % 3 ? '2px' : '50%'); document.body.appendChild(d); setTimeout(() => d.remove(), 800); } }
   componentDidMount() {
     if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this._mv = (e) => { const p = e.target.closest && e.target.closest('.pol'); if (!p) return; const r = p.getBoundingClientRect(); p.style.setProperty('--tx', (((e.clientX - r.left) / r.width - .5) * 14).toFixed(1) + 'deg'); p.style.setProperty('--ty', ((.5 - (e.clientY - r.top) / r.height) * 14).toFixed(1) + 'deg'); };
       this._ck = (e) => { const t = e.target; if (!t.closest || t.closest('button, a, input, textarea, select, svg, video, [contenteditable], .no-cf')) return; this.burst(e.clientX, e.clientY); };
-      document.addEventListener('pointermove', this._mv, { passive: true });
       document.addEventListener('click', this._ck);
     }
     setTimeout(() => { if (!('IntersectionObserver' in window)) return; this._io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { rootMargin: '300px' }); document.querySelectorAll('video').forEach(v => this._io.observe(v)); }, 500); }
