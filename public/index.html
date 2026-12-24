@@ -129,7 +129,12 @@ body{margin:0}
 .row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 .35em;font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.02em;font-size:min(11vw,150px,calc((100vw - 32px) / 6.9));line-height:1}
 .wd{display:inline-flex;white-space:nowrap}
 .mag{display:inline-block;padding:0 .02em;-webkit-text-stroke:.045em #121113;paint-order:stroke fill;text-shadow:.04em .05em 0 #121113;cursor:grab;touch-action:none;transform:rotate(var(--r));animation:drop .9s cubic-bezier(.3,1.5,.5,1) both;transition:color .2s}
-.mag:hover{animation:jig .45s ease-in-out}
+.mag{transition:color .2s,translate .35s cubic-bezier(.3,1.6,.5,1),scale .35s cubic-bezier(.3,1.6,.5,1),text-shadow .35s cubic-bezier(.3,1.6,.5,1)}
+.mag:hover{translate:0 -.07em;scale:1.08;text-shadow:.07em .12em 0 #121113}
+.mag.landed{animation:none}
+.mag.landed.wave{animation:pick .7s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+.mag.landed.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pick{45%{translate:0 -.12em;scale:1.1;text-shadow:.08em .14em 0 #121113}}
 .mag.drag{cursor:grabbing;text-shadow:.08em .12em 0 #121113;z-index:5;position:relative}
 .mag.hop{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes drop{from{transform:translateY(-140%) rotate(-30deg);opacity:0}60%{opacity:1}}
@@ -635,12 +640,20 @@ DC.define("Hero4", (function(){
 class Component extends DCLogic {
   constructor(p) { super(p); this.cols = ['#FFA585','#FFB18A','#FFBD8E','#FFC993','#FFD597','#FFE19C','#FFEDA0']; }
   setPos(el, x, y, r) { el.dataset.x = x; el.dataset.y = y; el.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg)'; }
+  componentDidMount() {
+    this._t1 = setTimeout(() => {
+      const mags = [...document.querySelectorAll('.hero .mag')];
+      mags.forEach((el, i) => { el.style.setProperty('--i', i % 12); el.classList.add('landed'); });
+      this._t2 = setTimeout(() => { mags.forEach(el => el.classList.add('wave')); this._t3 = setTimeout(() => mags.forEach(el => el.classList.remove('wave')), 1800); }, 500);
+    }, 1500);
+  }
+  componentWillUnmount() { clearTimeout(this._t1); clearTimeout(this._t2); clearTimeout(this._t3); }
   renderVals() {
     return {
       down: (e) => { const el = e.currentTarget; el.style.animation = 'none'; this.d = { el, sx: e.clientX, sy: e.clientY, x0: +(el.dataset.x || 0), y0: +(el.dataset.y || 0), moved: false }; try { el.setPointerCapture(e.pointerId); } catch (x) {} el.classList.add('drag'); },
       move: (e) => { const d = this.d; if (!d || d.el !== e.currentTarget) return; const dx = e.clientX - d.sx, dy = e.clientY - d.sy; if (Math.abs(dx) + Math.abs(dy) > 4) d.moved = true; if (d.moved) this.setPos(d.el, d.x0 + dx, d.y0 + dy, 0); },
       up: () => { const d = this.d; if (!d) return; this.d = null; const el = d.el; el.classList.remove('drag');
-        if (!d.moved) { const c = ((+el.dataset.c) + 1) % this.cols.length; el.dataset.c = c; el.style.color = this.cols[c]; el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
+        if (!d.moved) { const c = ((+el.dataset.c) + 1) % this.cols.length; el.dataset.c = c; el.style.color = this.cols[c]; el.style.animation = ''; el.classList.add('landed'); el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
         else this.setPos(el, +el.dataset.x, +el.dataset.y, +el.dataset.r); },
       scramble: (e) => { e.currentTarget.closest('.hero').querySelectorAll('.mag').forEach(el => { el.style.animation = 'none'; el.style.transition = 'transform .6s cubic-bezier(.3,1.4,.5,1), color .2s'; this.setPos(el, Math.round(Math.random() * 160 - 80), Math.round(Math.random() * 90 - 45), Math.round(Math.random() * 50 - 25)); }); },
       tidy: (e) => { e.currentTarget.closest('.hero').querySelectorAll('.mag').forEach(el => { el.style.transition = 'transform .6s cubic-bezier(.3,1.4,.5,1), color .2s'; this.setPos(el, 0, 0, +el.dataset.r); }); }
