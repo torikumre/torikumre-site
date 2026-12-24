@@ -44,7 +44,7 @@ function shell(inner, preheader = '') {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CREAM}"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:2.5px solid ${INK};border-radius:20px;overflow:hidden">
 <tr><td>${stripe()}</td></tr>
-<tr><td align="center" style="padding:24px 28px 0"><a href="${SITE}"><img src="${SITE}/assets/email-logo.png" width="280" alt="victoria" style="display:block;width:280px;max-width:100%;height:auto;border:0"></a></td></tr>
+<tr><td align="center" style="padding:24px 28px 0"><a href="${SITE}"><img src="${SITE}/email-logo.png" width="280" alt="victoria" style="display:block;width:280px;max-width:100%;height:auto;border:0"></a></td></tr>
 ${inner}
 <tr><td style="border-top:2px dashed ${LINE};padding:20px 28px 24px">
 <div style="font:400 17px/1.4 ${HAND};color:${INK}">creating <b>25/8</b></div>
@@ -71,8 +71,8 @@ function thanksHtml(first, message, date) {
 ${quote}
 <tr><td style="padding:18px 28px 28px">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:10px"><a href="https://instagram.com/torikumre" style="display:inline-block;background:${PAL[1]};color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px">@torikumre on IG &rarr;</a></td>
-<td><a href="${SITE}" style="display:inline-block;background:#ffffff;color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px">back 2 the site</a></td>
+<td style="padding:0 10px 10px 0"><a href="https://instagram.com/torikumre" style="display:inline-block;background:${PAL[1]};color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px;white-space:nowrap">@torikumre on IG &rarr;</a></td>
+</tr><tr><td><a href="${SITE}" style="display:inline-block;background:#ffffff;color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px;white-space:nowrap">back 2 the site</a></td>
 </tr></table>
 </td></tr>
 <tr><td style="padding:0 28px 26px" align="center">
@@ -80,7 +80,7 @@ ${quote}
 <img src="${SITE}/assets/peace.jpg" width="220" alt="Tori throwing a peace sign" style="display:block;width:220px;height:auto;border:0">
 <div style="font:400 18px/1.4 ${HAND};color:${INK};text-align:center;padding:8px 0 4px">talk soon ✌︎</div></td></tr></table>
 </td></tr>
-<tr><td align="right" style="padding:0 28px 18px"><img src="${SITE}/assets/email-duck.png" width="88" alt="" style="display:inline-block;width:88px;height:auto;border:0"></td></tr>`, `Got ur msg, ${first}. I'll write back soon.`);
+<tr><td align="right" style="padding:0 28px 18px"><img src="${SITE}/email-duck.png" width="88" alt="" style="display:inline-block;width:88px;height:auto;border:0"></td></tr>`, `Got ur msg, ${first}. I'll write back soon.`);
 }
 
 // Notification that lands in Tori's inbox.
