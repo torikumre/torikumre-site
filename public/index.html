@@ -129,7 +129,7 @@ button.box{-webkit-appearance:none;appearance:none;border:0;font-family:inherit;
 /* baby blue pixel sky */
 .skybg{position:absolute;z-index:-1;top:-160px;bottom:clamp(40px,7vw,90px);left:50%;width:100vw;transform:translateX(-50%);background:url(assets/sky.png) center bottom/cover no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;pointer-events:none}
 @media (max-width:640px){.skybg{background-image:url(assets/sky-m.png);bottom:180px}}
-.cband{height:66px;margin:56px 0 8px;background:url(assets/clouds.png) 0 100%/auto 66px repeat-x;image-rendering:pixelated;image-rendering:crisp-edges;opacity:.95}
+.cband{height:66px;margin:56px 0 clamp(36px,5vw,64px);background:url(assets/clouds.png) 0 100%/auto 66px repeat-x;image-rendering:pixelated;image-rendering:crisp-edges;opacity:.95}
 @media (prefers-reduced-motion:no-preference){.cband{animation:drift 60s linear infinite}}
 @keyframes drift{to{background-position-x:-768px}}
 
@@ -237,6 +237,9 @@ section p.hand,[class*="cap"]
 .hand,figcaption,label,.ctl span,.gz p,.dz p{font-size-adjust:.72}
 input,textarea{font-size-adjust:.66}
 .msc *,.mbc *{font-size-adjust:none!important}
+
+/* desktop: pack the stickers closer so they overlap each other + the photo */
+@media (min-width:901px){.sb{height:620px}.stk{left:calc(var(--x) * .84 + 8%);top:calc(var(--y) * .94 + 3%)}}
 </style><style>
 body{margin:0}
 .dz{font-family:'Montserrat',system-ui,sans-serif;color:#1F2A5C;text-align:center}
