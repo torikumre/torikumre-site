@@ -87,6 +87,27 @@ h1,h2,h3{font-family:'Montserrat',sans-serif;font-weight:200!important;letter-sp
 .msbtn:hover,.mblink:hover{translate:4px 0}
 video{transition:filter .3s}
 }
+
+/* square brand cards */
+.bcol>.msc,.bcol>.mbc{aspect-ratio:1/1;height:auto;container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;width:100%;box-sizing:border-box;min-width:0}
+.msc{padding:0}
+.msmid{display:flex;flex-direction:column;gap:3cqi}.msin{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4cqi;padding:8cqi 8cqi 6cqi}
+.msc .eb{font-size:max(9px,3cqi);letter-spacing:.14em}
+.mswm{display:block;width:90%;height:auto}
+.msc .sf{font-size:8.4cqi}
+.msc .sf em{font-weight:600}
+.msc .tk{font-size:max(10px,3.1cqi);padding:3.4cqi 0}
+.mbc{padding:0!important}.mbin{flex:1;display:flex;flex-direction:column;padding:8cqi;min-height:0}
+.mbtop{display:flex;align-items:center;gap:3cqi}
+.mbot{width:10cqi;height:10cqi;border-radius:50%;box-shadow:0 0 0 2px #fff;flex:none}
+.mbc .wm{font-size:6cqi}
+.mbh{font-size:12.5cqi;font-weight:700;line-height:1.02;letter-spacing:-.015em;margin-top:auto}
+.mbs{font-size:4.8cqi;color:#A9CFF7;font-weight:500;line-height:1.35;margin-top:2.5cqi}
+.mbbot{display:flex;align-items:flex-end;justify-content:space-between;gap:4cqi;margin-top:6cqi}
+.mbtags{display:flex;flex-wrap:wrap;gap:2cqi;flex:1;min-width:0}
+.mbc .tg{font-size:max(9px,3cqi);padding:.6cqi 2.8cqi}
+.mbc .stp{position:static;flex:none;width:23cqi;height:23cqi;padding:2cqi;font-size:max(6px,1.85cqi)}
+.mbc .stp i{font-size:4.2cqi}
 </style><style>
 body{margin:0}
 .hero{text-align:center;padding:10px 0 0;user-select:none;-webkit-user-select:none}
@@ -184,7 +205,7 @@ body{margin:0}
 <span class="hand lbl" style="font-size: var(--L); line-height: 1">2011</span>
 <h2 style="margin: 6px 0 12px; font-size: var(--L); line-height: 1.15; font-weight: 700">Taught dance since 2011.</h2>
 <p style="margin: 0; font-size: var(--M); line-height: 1.55">started the <span class="hl" style="--h: #FFBD8E">first</span> team at my high school. Pitched 2 the principal, ran practices, set up community performances, made choreo, mixed music.. This was the start of <span class="hl" style="--h: #FFA585">believing in myself</span> + learning how 2 execute</p>
-<div style="display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px"><figure class="pol" style="--t: var(--r2); --r: -2deg; flex: 1 1 260px; height: 230px; margin: 0"><img loading="lazy" decoding="async" src="assets/stage2.jpg" alt="Tori performing center stage with her dance team in camo pants"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">on stage w/ the team</figcaption></figure><figure class="pol" style="--t: var(--r5); --r: 3deg; flex: 0 1 170px; height: 230px; margin: 0"><img loading="lazy" decoding="async" src="assets/rinkcam.jpg" alt="Tori with a kids dance class"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">teaching the lil ones</figcaption></figure></div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; margin-top: 28px"><figure class="pol" style="--t: var(--r2); --r: -2deg; flex: 1 1 260px; height: 230px; margin: 0"><img loading="lazy" decoding="async" src="assets/stage.jpg" alt="Tori's high school dance team on stage"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">high school team, where it started</figcaption></figure><figure class="pol" style="--t: var(--r5); --r: 3deg; flex: 0 1 170px; height: 230px; margin: 0"><img loading="lazy" decoding="async" src="assets/rinkcam.jpg" alt="Tori with a kids dance class"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">teaching the lil ones</figcaption></figure></div>
 </div>
 </section>
 
@@ -314,27 +335,26 @@ body{margin:0}
 <span class="hand lbl" style="font-size: var(--L); line-height: 1">what I'm building</span>
 <h2 style="margin: 6px auto 36px; font-size: var(--L); line-height: 1.15; font-weight: 700; max-width: 640px">Two things I run right now.</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); column-gap: 36px; row-gap: 16px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 36px; row-gap: 16px">
 <div class="bcol">
 <div class="msc">
-<div style="padding: 22px 24px 20px">
+<div class="msin">
 <div class="eb">Monterey County · Short-form video · Automations</div>
-<img loading="lazy" decoding="async" src="assets/ms-wordmark.png" alt="Media Seed" style="display: block; height: 46px; width: auto; margin: 14px 0 12px">
-<div class="sf" style="font-size: 28px">Proof that <em style="font-weight: 600">wins</em> the next bid.</div>
+<div class="msmid"><img src="assets/ms-wordmark.png" alt="Media Seed" class="mswm">
+<div class="sf">Proof that <em>wins</em> the next bid.</div></div>
 </div>
 <div class="tk mq"><div class="mqt" style="animation-duration: 26s"><span>Build it</span> <span>•</span> <b style="color:#111">Show it</b> <span>•</span> <span>Grow it</span> <span>•</span> <span>Monterey County</span> <span>•</span> <span>Est. 2019</span> <span>•</span> <span>Jobsite content</span> <span>•</span> <span>Build it</span> <span>•</span> <b style="color:#111">Show it</b> <span>•</span> <span>Grow it</span> <span>•</span> <span>Monterey County</span> <span>•</span> <span>Est. 2019</span> <span>•</span> <span>Jobsite content</span> <span>•</span></div></div>
 </div>
 <p style="margin: 0; font-size: var(--M); line-height: 1.55">Short-form video for contractors in Monterey County. We film your jobsites and turn the work into proof that wins the next bid. Plus automations: BOS, our bot operating system, runs the busywork behind the scenes, with a real human signing off on anything that touches money, bids or clients. <b style="font-weight: 900">Build it. Show it. Grow it.</b></p>
-<a class="msbtn" href="https://mediaseed.co" target="_blank" rel="noopener">Visit mediaseed.co ↗</a>
+<a class="msbtn" href="https://mediaseed.co" target="_blank" rel="noopener">Visit mediaseed.co →</a>
 </div>
 <div class="bcol">
-<div class="mbc">
-<div class="stp">MONTEREY BAY<i>831 · CA</i>EST. JULY 2025</div>
-<div style="display: flex; align-items: center; gap: 10px"><img loading="lazy" decoding="async" src="assets/mbai-otter.png" alt="" style="width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 2px #fff"><span class="wm">montereybay<b>.ai</b></span></div>
-<div style="font-size: 38px; font-weight: 700; line-height: 1.1; letter-spacing: -.01em; margin: 22px 0 6px">Human Again.</div>
-<div style="font-size: 16px; color: #A9CFF7; font-weight: 500; margin-bottom: 16px">Use AI to speed up, so you can slow down.</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px"><span class="tg">501(c)(3)</span><span class="tg">ethical AI literacy</span><span class="tg">the 831</span></div>
-</div>
+<div class="mbc"><div class="mbin">
+<div class="mbtop"><img src="assets/mbai-otter.png" alt="" class="mbot"><span class="wm">montereybay<b>.ai</b></span></div>
+<div class="mbh">Human Again.</div>
+<div class="mbs">Use AI to speed up, so you can slow down.</div>
+<div class="mbbot"><div class="mbtags"><span class="tg">501(c)(3)</span><span class="tg">ethical AI literacy</span><span class="tg">the 831</span></div><div class="stp">MONTEREY BAY<i>831 · CA</i>EST. JULY 2025</div></div>
+</div></div>
 <p style="margin: 0; font-size: var(--M); line-height: 1.55">A 501(c)(3) nonprofit teaching <span class="hl" style="--h: #FFBD8E">ethical AI literacy</span> to non-technical communities across the 831. No jargon, no gatekeeping. We show you how to hand the busywork to AI so you get <span class="hl" style="--h: #FFA585">your time back</span> for the more important things: your people, your craft, your rest. Slow, local, never extractive.</p>
 <a class="mblink" href="https://montereybay.ai" target="_blank" rel="noopener">montereybay.ai →</a>
 </div>
@@ -372,7 +392,7 @@ body{margin:0}
 </section>
 <div style="overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch"><div style="display: flex; gap: 28px; width: max-content; padding: 30px max(5vw, 20px) 40px; align-items: flex-start">
 <figure class="pol" style="--t: var(--r1); --r: -2deg; flex: 0 0 280px; height: 400px; scroll-snap-align: start; margin: 0"><video src="assets/slides-portrait.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Slideshow of Tori's photos over the years" style="display: block; width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover"></video><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">the highlight reel</figcaption></figure>
-<figure class="pol" style="--t: var(--r3); --r: 2deg; flex: 0 0 440px; height: 330px; margin: 0; scroll-snap-align: start"><img loading="lazy" decoding="async" src="assets/stage.jpg" alt="Tori's high school dance team on stage"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">high school team, where it started</figcaption></figure>
+<figure class="pol" style="--t: var(--r3); --r: 2deg; flex: 0 0 440px; height: 330px; margin: 0; scroll-snap-align: start"><img loading="lazy" decoding="async" src="assets/stage2.jpg" alt="Tori performing center stage with her dance team in camo pants"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">on stage w/ the team</figcaption></figure>
 <figure class="pol" style="--t: var(--r2); --r: 3deg; flex: 0 0 270px; height: 360px; scroll-snap-align: start; margin: 0"><img loading="lazy" decoding="async" src="assets/flowershug.jpg" alt="Tori holding a pet turtle tank in a train station"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">turtles n train stations</figcaption></figure>
 <figure class="pol" style="--t: var(--r1); --r: -2deg; flex: 0 0 420px; height: 360px; margin: 0; scroll-snap-align: start"><img loading="lazy" decoding="async" src="assets/babyalbum.jpg" alt="Baby Tori in overalls lying on a bed"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">album cover energy</figcaption></figure>
 <figure class="pol" style="--t: var(--r2); --r: 3deg; flex: 0 0 330px; height: 360px; margin: 0; scroll-snap-align: start"><img loading="lazy" decoding="async" src="assets/babycamp.jpg" alt="Toddler Tori in a swimsuit at a campsite"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">camp tori</figcaption></figure>
