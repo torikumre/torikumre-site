@@ -214,6 +214,19 @@ img.peek.go{animation:var(--mv) .75s ease-in-out 2}
 @keyframes wave{0%,50%{rotate:0deg}25%{rotate:-7deg}75%{rotate:7deg}}
 @keyframes lookabout{0%{transform:scaleX(1)}40%{transform:scaleX(-1)}55%{transform:scaleX(1) rotate(-6deg)}75%{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.roam .rm,.roam img{animation:none!important}}
+:root{--ah:clamp(66px,7.4vw,88px)}
+.farm img,img.peek{height:var(--ah)!important}
+img.peek{vertical-align:-14px}
+.roam{display:none!important}
+.arow{position:relative;padding:28px 0 32px}
+.arow svg.draw{margin:0 auto!important}
+.wk.x{top:0!important}
+.wk{position:absolute;top:8px;z-index:2;display:block;will-change:transform;pointer-events:none;transform-origin:50% 70%}
+.wk.l{left:max(8px,calc(50% - 480px))}.wk.r{right:max(8px,calc(50% - 480px))}
+.wk.x{left:20px;top:clamp(18px,3vw,34px)}
+.wk img{display:block;height:var(--ah);width:auto;pointer-events:auto;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transform-origin:50% 92%;scale:var(--fx,1) 1}
+.wk img:hover{animation:var(--mv) .75s ease-in-out infinite}
+.wk img.go{animation:var(--mv) .75s ease-in-out 2}
 @keyframes idle{0%,100%{translate:0 0;rotate:0deg}30%{translate:0 -1.5px;rotate:-1.2deg}70%{translate:0 -1px;rotate:1.2deg}}
 @keyframes hop{0%,100%{translate:0 0;transform:scale(1,1)}20%{transform:scale(1.08,.9)}45%{translate:0 -16px;transform:scale(.95,1.06)}70%{translate:0 0;transform:scale(1.06,.93)}}
 @keyframes shake{0%,100%{rotate:0deg}15%{rotate:-9deg}35%{rotate:8deg}55%{rotate:-6deg}75%{rotate:4deg}}
@@ -421,7 +434,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 </div>
 </header>
 
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 24px auto 0" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 24px auto 0" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg><span data-m="walk" class="wk l" aria-hidden="true"><img src="assets/f-dog.png" alt="" draggable="false" style="--mv:hop"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 1 1 380px; min-width: 0">
@@ -433,7 +446,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 <div class="box" style="flex: 1 1 360px; min-width: 0; padding: 18px 14px; box-sizing: border-box; background: #fff"><dc-import name="Dance5" hint-size="100%,740px"></dc-import></div>
 </section>
 
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg><span data-m="somersault" class="wk r" aria-hidden="true"><img src="assets/f-goose.png" alt="" draggable="false" style="--mv:hop;--fx:-1"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 40px">
 <div style="flex: 0 1 270px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 16px">
@@ -452,7 +465,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 <div class="mq disp" style="padding: 14px 0; text-transform: uppercase; font-weight: 900; font-size: var(--L); letter-spacing: -0.03em"><div class="mqt"><span class="pill" style="background: #C6E0FC; color: #1F2A5C">dancer</span><span class="ol">choreographer</span><span class="pill" style="background: #B5C3F0; color: #1F2A5C">director</span><span class="ol">cinematographer</span><span class="pill" style="background: #B5C3F0; color: #1F2A5C">photographer</span><span class="ol">editor</span><span class="pill" style="background: #DAECFD; color: #1F2A5C">producer</span><span class="ol">storyteller</span><span class="pill" style="background: #9FC6F7; color: #1F2A5C">art director</span><span class="ol">UX designer</span><span class="pill" style="background: #C6E0FC; color: #1F2A5C">creative problem solver</span><span class="ol">brand strategist</span><span class="pill" style="background: #B5C3F0; color: #1F2A5C">founder</span><span class="ol">systems builder</span><span class="pill" style="background: #B5C3F0; color: #1F2A5C">teacher</span><span class="ol">event planner</span><span class="pill" style="background: #DAECFD; color: #1F2A5C">florist</span><span class="ol">farmer</span><span class="pill" style="background: #9FC6F7; color: #1F2A5C">closer</span><span class="ol">community builder</span><span class="pill" style="background: #C6E0FC; color: #1F2A5C">dancer</span><span class="ol">choreographer</span><span class="pill" style="background: #B5C3F0; color: #1F2A5C">director</span><span class="ol">cinematographer</span><span class="pill" style="background: #B5C3F0; color: #1F2A5C">photographer</span><span class="ol">editor</span><span class="pill" style="background: #DAECFD; color: #1F2A5C">producer</span><span class="ol">storyteller</span><span class="pill" style="background: #9FC6F7; color: #1F2A5C">art director</span><span class="ol">UX designer</span><span class="pill" style="background: #C6E0FC; color: #1F2A5C">creative problem solver</span><span class="ol">brand strategist</span><span class="pill" style="background: #B5C3F0; color: #1F2A5C">founder</span><span class="ol">systems builder</span><span class="pill" style="background: #B5C3F0; color: #1F2A5C">teacher</span><span class="ol">event planner</span><span class="pill" style="background: #DAECFD; color: #1F2A5C">florist</span><span class="ol">farmer</span><span class="pill" style="background: #9FC6F7; color: #1F2A5C">closer</span><span class="ol">community builder</span></div></div>
 <div class="mq rev disp" style="padding: 10px 0; font-weight: 300; font-style: italic; font-size: var(--L)"><div class="mqt"><span>self-taught</span><span>·</span><span>fully tapped in</span><span>·</span><span>110% always</span><span>·</span><span>creating 25/8</span><span>·</span><span>self-taught</span><span>·</span><span>fully tapped in</span><span>·</span><span>110% always</span><span>·</span><span>creating 25/8</span><span>·</span></div></div>
 </div>
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg><span data-m="peekaboo" class="wk l" aria-hidden="true"><img src="assets/f-owl.png" alt="" draggable="false" style="--mv:hop"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 1 1 380px; min-width: 0">
@@ -465,7 +478,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 <figure class="pol" style="--t: var(--r4); --r: 3deg; flex: 0 1 380px; height: 330px; margin: 0"><img loading="lazy" decoding="async" src="assets/headshot.jpg" alt="Tori's first headshot in LA"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">my 1st headshots when I came to LA</figcaption></figure>
 </section>
 
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg><span data-m="skate" class="wk r" aria-hidden="true"><img src="assets/f-rooster.png" alt="" draggable="false" style="--mv:hop;--fx:-1"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 40px">
 <figure class="pol reel" style="--t: var(--r2); --r: -3deg; flex: 0 1 270px; height: 430px; margin: 0"><video src="assets/nurse-loop.mp4" autoplay muted loop playsinline preload="metadata" style="display: block; width: 100%; flex: 1 1 0; min-height: 0; object-fit: cover" aria-label="Tori in navy scrubs taking a mirror selfie at the hospital, 2018"></video><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">scrubs era, 2018</figcaption></figure>
@@ -476,7 +489,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 </div>
 </section>
 
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg><span data-m="bounce" class="wk l" aria-hidden="true"><img src="assets/f-bunny.png" alt="" draggable="false" style="--mv:hop"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 1 1 380px; min-width: 0">
@@ -493,7 +506,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 <div aria-hidden="true" style="overflow: hidden; margin: 44px 0 0; padding: 14px 0 10px"><div class="sl disp" style="white-space: nowrap; font-weight: 900; font-size: var(--L); letter-spacing: -0.05em; line-height: 1.35"><span class="ol">NO NO NO NO NO NO NO NO NO NO NO NO </span><span style="background: #C6E0FC; color: #1F2A5C; padding: 4px 14px 0; display: inline-block; line-height: 1.25">YES</span></div></div>
 
 
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg><span data-m="lookback" class="wk r" aria-hidden="true"><img src="assets/f-hen.png" alt="" draggable="false" style="--mv:hop;--fx:-1"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 40px">
 <figure class="pol" style="--t: var(--r3); --r: -2deg; flex: 0 1 360px; height: 420px; margin: 0"><img loading="lazy" decoding="async" src="assets/uxcohort.jpg" alt="Instagram post announcing Media Seed's free UX/UI design cohort"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">teaching UX/UI for freee by 2021</figcaption></figure>
@@ -504,7 +517,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 </div>
 </section>
 
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg><span data-m="dance" class="wk l" aria-hidden="true"><img src="assets/f-turkey.png" alt="" draggable="false" style="--mv:hop"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 1 1 380px; min-width: 0">
@@ -528,7 +541,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 <div style="text-align: center; margin-bottom: 10px"><span class="hand lbl" style="font-size: var(--L); line-height: 1">who I am</span><p class="hand" style="margin: 6px 0 0; font-size: var(--M)">me in a nutshell. drag the stickers n stick em wherever ✦</p></div>
 <dc-import name="Stickers5" hint-size="100%,700px"></dc-import>
 </section>
-<svg class="draw slow" viewBox="0 0 300 260" width="300" height="260" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C110 40 190 70 150 100 C110 130 190 160 150 190 C120 214 150 240 150 256"></path></svg>
+<div class="arow"><svg class="draw slow" viewBox="0 0 300 260" width="300" height="260" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C110 40 190 70 150 100 C110 130 190 160 150 190 C120 214 150 240 150 256"></path></svg><span data-m="spin" class="wk r" aria-hidden="true"><img src="assets/f-frog.png" alt="" draggable="false" style="--mv:hop;--fx:-1"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px">
 <div style="max-width: 620px">
@@ -543,7 +556,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 </div>
 </section>
 
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg><span data-m="walk" class="wk l" aria-hidden="true"><img src="assets/f-dog_shades.png" alt="" draggable="false" style="--mv:hop"></span></div>
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 0 20px">
 <span class="hand lbl" style="font-size: var(--L); line-height: 1">always building</span>
@@ -568,7 +581,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 <a class="box btn" href="https://instagram.com/torikumre" style="flex: 0 0 260px; height: 300px; align-self: center; display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; background: #9FC6F7; font-weight: 900; font-size: var(--L); line-height: 1.1; letter-spacing: -0.03em; scroll-snap-align: start">more on IG<br>@torikumre →</a>
 </div></div>
 
-<svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 60 240 50 220 100 C200 150 100 120 130 90 C160 60 200 140 150 196"></path></svg><span data-m="peekaboo" class="wk r" aria-hidden="true"><img src="assets/f-cat.png" alt="" draggable="false" style="--mv:hop;--fx:-1"></span></div>
 
 <div class="cband farm loop c2" aria-hidden="true"><div class="trk"><img src="assets/f-turtle.png" alt="" draggable="false" style="--hh:59;--d:-2.3s;--mv:look"><img src="assets/f-duck.png" alt="" draggable="false" style="--hh:116;--d:-2.6s;--mv:dance"><img src="assets/f-chick.png" alt="" draggable="false" style="--hh:70;--d:-2.8s;--mv:shake;--fx:-1"><img src="assets/f-peacock.png" alt="" draggable="false" style="--hh:122;--d:-2.3s;--mv:hop;--fx:-1"><img src="assets/f-dog.png" alt="" draggable="false" style="--hh:106;--d:-0.0s;--mv:shake"><img src="assets/f-snail.png" alt="" draggable="false" style="--hh:80;--d:-0.4s;--mv:shake;--fx:-1"><img src="assets/f-piglet.png" alt="" draggable="false" style="--hh:67;--d:-2.1s;--mv:shake;--fx:-1"><img src="assets/f-pig.png" alt="" draggable="false" style="--hh:93;--d:-0.7s;--mv:dance"><img src="assets/f-mouse.png" alt="" draggable="false" style="--hh:58;--d:-0.9s;--mv:look"><img src="assets/f-goose.png" alt="" draggable="false" style="--hh:127;--d:-0.7s;--mv:dance;--fx:-1"><img src="assets/f-goat.png" alt="" draggable="false" style="--hh:115;--d:-1.8s;--mv:look"><img src="assets/f-cat_bow.png" alt="" draggable="false" style="--hh:111;--d:-2.3s;--mv:dance"><img src="assets/f-dog_shades.png" alt="" draggable="false" style="--hh:107;--d:-0.5s;--mv:dance"><img src="assets/f-horse.png" alt="" draggable="false" style="--hh:120;--d:-0.3s;--mv:shake;--fx:-1"><img src="assets/f-frog.png" alt="" draggable="false" style="--hh:81;--d:-0.0s;--mv:look"><img src="assets/f-turkey.png" alt="" draggable="false" style="--hh:113;--d:-1.0s;--mv:dance"><img src="assets/f-sheep.png" alt="" draggable="false" style="--hh:92;--d:-0.5s;--mv:look;--fx:-1"><img src="assets/f-horse_cowboy.png" alt="" draggable="false" style="--hh:131;--d:-0.9s;--mv:shake;--fx:-1"><img src="assets/f-bunny.png" alt="" draggable="false" style="--hh:103;--d:-2.0s;--mv:look"><img src="assets/f-rooster.png" alt="" draggable="false" style="--hh:130;--d:-0.2s;--mv:hop"><img src="assets/f-bunny_carrot.png" alt="" draggable="false" style="--hh:103;--d:-2.2s;--mv:look"><img src="assets/f-hedgehog.png" alt="" draggable="false" style="--hh:69;--d:-1.8s;--mv:hop"><img src="assets/f-alpaca.png" alt="" draggable="false" style="--hh:149;--d:-0.6s;--mv:shake"><img src="assets/f-goat_flowers.png" alt="" draggable="false" style="--hh:114;--d:-2.6s;--mv:hop"><img src="assets/f-hen.png" alt="" draggable="false" style="--hh:111;--d:-0.0s;--mv:shake"><img src="assets/f-cat.png" alt="" draggable="false" style="--hh:111;--d:-2.0s;--mv:hop"><img src="assets/f-owl.png" alt="" draggable="false" style="--hh:95;--d:-1.4s;--mv:hop"><img src="assets/f-sheep_beanie.png" alt="" draggable="false" style="--hh:94;--d:-0.8s;--mv:look;--fx:-1"><img src="assets/f-cow.png" alt="" draggable="false" style="--hh:108;--d:-2.4s;--mv:shake"><img src="assets/f-chick_phones.png" alt="" draggable="false" style="--hh:70;--d:-2.9s;--mv:shake"><img src="assets/f-donkey.png" alt="" draggable="false" style="--hh:126;--d:-1.4s;--mv:shake"><img src="assets/f-pig_shades.png" alt="" draggable="false" style="--hh:91;--d:-0.6s;--mv:hop"><img src="assets/f-duckling.png" alt="" draggable="false" style="--hh:59;--d:-2.8s;--mv:dance"><img src="assets/f-turtle.png" alt="" draggable="false" style="--hh:59;--d:-2.3s;--mv:look"><img src="assets/f-duck.png" alt="" draggable="false" style="--hh:116;--d:-2.6s;--mv:dance"><img src="assets/f-chick.png" alt="" draggable="false" style="--hh:70;--d:-2.8s;--mv:shake;--fx:-1"><img src="assets/f-peacock.png" alt="" draggable="false" style="--hh:122;--d:-2.3s;--mv:hop;--fx:-1"><img src="assets/f-dog.png" alt="" draggable="false" style="--hh:106;--d:-0.0s;--mv:shake"><img src="assets/f-snail.png" alt="" draggable="false" style="--hh:80;--d:-0.4s;--mv:shake;--fx:-1"><img src="assets/f-piglet.png" alt="" draggable="false" style="--hh:67;--d:-2.1s;--mv:shake;--fx:-1"><img src="assets/f-pig.png" alt="" draggable="false" style="--hh:93;--d:-0.7s;--mv:dance"><img src="assets/f-mouse.png" alt="" draggable="false" style="--hh:58;--d:-0.9s;--mv:look"><img src="assets/f-goose.png" alt="" draggable="false" style="--hh:127;--d:-0.7s;--mv:dance;--fx:-1"><img src="assets/f-goat.png" alt="" draggable="false" style="--hh:115;--d:-1.8s;--mv:look"><img src="assets/f-cat_bow.png" alt="" draggable="false" style="--hh:111;--d:-2.3s;--mv:dance"><img src="assets/f-dog_shades.png" alt="" draggable="false" style="--hh:107;--d:-0.5s;--mv:dance"><img src="assets/f-horse.png" alt="" draggable="false" style="--hh:120;--d:-0.3s;--mv:shake;--fx:-1"><img src="assets/f-frog.png" alt="" draggable="false" style="--hh:81;--d:-0.0s;--mv:look"><img src="assets/f-turkey.png" alt="" draggable="false" style="--hh:113;--d:-1.0s;--mv:dance"><img src="assets/f-sheep.png" alt="" draggable="false" style="--hh:92;--d:-0.5s;--mv:look;--fx:-1"><img src="assets/f-horse_cowboy.png" alt="" draggable="false" style="--hh:131;--d:-0.9s;--mv:shake;--fx:-1"><img src="assets/f-bunny.png" alt="" draggable="false" style="--hh:103;--d:-2.0s;--mv:look"><img src="assets/f-rooster.png" alt="" draggable="false" style="--hh:130;--d:-0.2s;--mv:hop"><img src="assets/f-bunny_carrot.png" alt="" draggable="false" style="--hh:103;--d:-2.2s;--mv:look"><img src="assets/f-hedgehog.png" alt="" draggable="false" style="--hh:69;--d:-1.8s;--mv:hop"><img src="assets/f-alpaca.png" alt="" draggable="false" style="--hh:149;--d:-0.6s;--mv:shake"><img src="assets/f-goat_flowers.png" alt="" draggable="false" style="--hh:114;--d:-2.6s;--mv:hop"><img src="assets/f-hen.png" alt="" draggable="false" style="--hh:111;--d:-0.0s;--mv:shake"><img src="assets/f-cat.png" alt="" draggable="false" style="--hh:111;--d:-2.0s;--mv:hop"><img src="assets/f-owl.png" alt="" draggable="false" style="--hh:95;--d:-1.4s;--mv:hop"><img src="assets/f-sheep_beanie.png" alt="" draggable="false" style="--hh:94;--d:-0.8s;--mv:look;--fx:-1"><img src="assets/f-cow.png" alt="" draggable="false" style="--hh:108;--d:-2.4s;--mv:shake"><img src="assets/f-chick_phones.png" alt="" draggable="false" style="--hh:70;--d:-2.9s;--mv:shake"><img src="assets/f-donkey.png" alt="" draggable="false" style="--hh:126;--d:-1.4s;--mv:shake"><img src="assets/f-pig_shades.png" alt="" draggable="false" style="--hh:91;--d:-0.6s;--mv:hop"><img src="assets/f-duckling.png" alt="" draggable="false" style="--hh:59;--d:-2.8s;--mv:dance"></div></div>
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px">
@@ -602,7 +615,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 </div>
 </section>
 
-<svg class="draw" viewBox="0 0 300 240" width="300" height="240" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 50 150 70 150 96 C120 60 70 80 80 120 C90 160 150 180 150 236 C150 180 210 160 220 120 C230 80 180 60 150 96"></path></svg>
+<div class="arow"><svg class="draw" viewBox="0 0 300 240" width="300" height="240" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 50 150 70 150 96 C120 60 70 80 80 120 C90 160 150 180 150 236 C150 180 210 160 220 120 C230 80 180 60 150 96"></path></svg><span data-m="somersault" class="wk l" aria-hidden="true"><img src="assets/f-bunny_carrot.png" alt="" draggable="false" style="--mv:hop"></span></div>
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px">
 <div style="flex: 1 1 400px; min-width: 0; text-align: center">
@@ -612,12 +625,12 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 <figure class="pol" style="--t: var(--r3); --r: 5deg; flex: 0 1 280px; height: 360px; margin: 0"><img loading="lazy" decoding="async" src="assets/plush.jpg" alt="Tori smiling with a plush toy"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--L)">joy, daily</figcaption></figure>
 </section>
 
-<section aria-label="Color this in" style="max-width: 1000px; margin: 0 auto; padding: 100px 20px 0; text-align: center">
+<section aria-label="Color this in" style="position: relative; max-width: 1000px; margin: 0 auto; padding: 100px 20px 0; text-align: center">
 <span class="hand lbl" style="font-size: var(--L); line-height: 1">play with me</span>
 <p style="margin: 8px 0 18px; font-size: var(--M)">Lil gizmos. Color a Monterey Bay page, build a bouquet, or doodle me a secret msg.</p>
 <dc-import name="Gizmos5" hint-size="100%,980px"></dc-import>
 </section>
-<section aria-label="Through my eye" style="max-width: 1000px; margin: 0 auto; padding: 110px 20px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px">
+<section aria-label="Through my eye" style="position: relative; max-width: 1000px; margin: 0 auto; padding: 110px 20px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px"><span data-m="skate" class="wk x" aria-hidden="true"><img src="assets/f-horse_cowboy.png" alt="" draggable="false" style="--mv:dance"></span>
 <div style="flex: 1 1 340px; min-width: 0; max-width: 460px">
 <span class="hand lbl" style="font-size: var(--L); line-height: 1">through my eye</span>
 <h2 style="margin: 8px 0 14px; font-size: var(--L); line-height: 1.15">One take. My life in slideshow format.</h2>
@@ -627,7 +640,7 @@ svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 
 <video src="assets/film-eye.mp4" autoplay muted loop playsinline preload="metadata" aria-label="A film-look slideshow of everyday moments: flowers, pets, the coast, friends, family, work and faith" style="display: block; width: 100%; aspect-ratio: 540 / 722; object-fit: cover; border-radius: 2px"></video>
 </div>
 </section>
-<section aria-label="Camera roll" style="max-width: 1000px; margin: 0 auto; padding: 100px 20px 0">
+<section aria-label="Camera roll" style="position: relative; max-width: 1000px; margin: 0 auto; padding: 100px 20px 0"><span data-m="lookback" class="wk x" aria-hidden="true"><img src="assets/f-sheep_beanie.png" alt="" draggable="false" style="--mv:dance"></span>
 <span class="hand lbl" style="font-size: var(--L); line-height: 1">camera roll</span>
 <p class="hand" style="margin: 8px 0 0; font-size: var(--M)">baby me to now. swipe →</p>
 </section>
@@ -777,63 +790,36 @@ class Component extends DCLogic {
       this._dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); this._dio.unobserve(e.target); } }), { threshold: 0.25 });
       ds.forEach(d => this._dio.observe(d));
     }, 300);
-    this._farm = (e) => { const t = e.target; if (!t.closest || !t.closest('.farm img, img.peek, .roam img')) return; t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); };
+    this._farm = (e) => { const t = e.target; if (!t.closest || !t.closest('.farm img, img.peek, .wk img')) return; t.classList.remove('go'); void t.offsetWidth; t.classList.add('go'); };
     this._farmEnd = (e) => { if (e.target.classList && e.target.classList.contains('go')) e.target.classList.remove('go'); };
     document.addEventListener('pointerdown', this._farm); document.addEventListener('animationend', this._farmEnd);
-    this._roamT = []; const roam = () => {
-      const old = document.querySelector('.roam'); if (old) old.remove();
-      const A = [["assets/f-duck.png", 116], ["assets/f-hen.png", 111], ["assets/f-chick.png", 70], ["assets/f-goose.png", 127], ["assets/f-peacock.png", 122], ["assets/f-pig.png", 93], ["assets/f-cow.png", 108], ["assets/f-sheep.png", 92], ["assets/f-goat.png", 115], ["assets/f-horse.png", 120], ["assets/f-bunny.png", 103], ["assets/f-dog.png", 106], ["assets/f-cat.png", 111], ["assets/f-donkey.png", 126], ["assets/f-alpaca.png", 149], ["assets/f-turkey.png", 113], ["assets/f-rooster.png", 130], ["assets/f-mouse.png", 58], ["assets/f-frog.png", 81], ["assets/f-turtle.png", 59], ["assets/f-snail.png", 80], ["assets/f-owl.png", 95], ["assets/f-hedgehog.png", 69], ["assets/f-piglet.png", 67], ["assets/f-duckling.png", 59], ["assets/f-dog_shades.png", 107], ["assets/f-cat_bow.png", 111], ["assets/f-chick_phones.png", 70], ["assets/f-sheep_beanie.png", 94], ["assets/f-horse_cowboy.png", 131], ["assets/f-pig_shades.png", 91], ["assets/f-goat_flowers.png", 114], ["assets/f-bunny_carrot.png", 103]], docH = document.documentElement.scrollHeight, W = document.documentElement.clientWidth, vh = innerHeight;
-      const k = Math.min(.62, Math.max(.42, W * .0008 + .2)), pad = 10, sy = scrollY;
-      const busy = [...document.querySelectorAll('p,h1,h2,h3,h4,li,figure,img,video,canvas,button,a,input,textarea,select,label,svg,.lbl,.box,.pol,.sb,.cband,.chip,nav,form,iframe,.msc,.mbc,.hs-in,.mq,.prow,.cform,.bcol,span.hand')]
-        .filter(e => !e.closest('.roam')).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => ({ l: r.left - pad, r: r.right + pad, t: r.top + sy - pad, b: r.bottom + sy + pad }));
-      const text = [...document.querySelectorAll('p,h1,h2,h3,h4,li,button,a,input,textarea,label,.lbl,span.hand,.chip,figcaption,nav,.cband,.stk,.hs-in')]
-        .filter(e => !e.closest('.roam')).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => ({ l: r.left - 4, r: r.right + 4, t: r.top + sy - 4, b: r.bottom + sy + 4 }));
-      let strict = true;
-      const free = (x, y, w, h) => x >= 4 && x + w <= W - 4 && !(strict ? busy : text).some(q => x < q.r && x + w > q.l && y < q.b && y + h > q.t);
-      const lay = document.createElement('div'); lay.className = 'roam'; lay.setAttribute('aria-hidden', 'true'); lay.style.height = docH + 'px';
-      const order = A.map((a, i) => i).sort(() => Math.random() - .5); let n = 0;
-      const acts = ['walk', 'chew', 'tap', 'wave', 'dance', 'hop', 'walk', 'look'];
-      const step = vh * (W < 700 ? .62 : .6);
-      for (let y0 = vh * .55; y0 < docH - 120; y0 += step) {
-        let placed = false;
-        for (let tries = 0; tries < 6 && !placed; tries++) {
-          strict = tries < 3;
-          const a = A[order[(n + tries) % A.length]], h = Math.round(a[1] * k * (tries ? (tries > 4 ? .55 : tries > 2 ? .7 : .8) : 1)), w = Math.round(h * 1.4);
-          const spots = [];
-          for (let y = y0; y < Math.min(y0 + step - h, docH - h - 10); y += 10) for (let x = 6; x < W - w - 6; x += 8) if (free(x, y, w, h)) spots.push([x, y]);
-          if (!spots.length) continue;
-          const [x, y] = spots[Math.floor(Math.random() * spots.length)];
-          let act = acts[Math.floor(Math.random() * acts.length)], dist = 0;
-          if (!strict && act === 'walk') act = 'look';
-          if (act === 'walk') { while (dist < 160 && free(x + dist + 8, y, w, h)) dist += 8; if (dist < 48) act = 'tap'; }
-          const s = document.createElement('span'); s.className = 'rm ' + act; s.style.cssText = 'left:' + x + 'px;top:' + y + 'px;--walk:' + dist + 'px;--dur:' + (dist / 18 + 4).toFixed(1) + 's;--d:' + (-Math.random() * 4).toFixed(1) + 's';
-          const im = document.createElement('img'); im.src = a[0]; im.alt = ''; im.draggable = false; im.style.height = h + 'px';
-          im.style.setProperty('--mv', ['hop', 'shake', 'dance', 'look'][Math.floor(Math.random() * 4)]); if (Math.random() < .5) im.style.setProperty('--fx', '-1');
-          s.appendChild(im); lay.appendChild(s); busy.push({ l: x - 6, r: x + w + dist + 6, t: y - 6, b: y + h + 6 }); placed = true; n += tries + 1;
-        }
-      }
-      // safety pass: no half-screen without an animal
-      strict = false; const got = () => [...lay.children].map(e => [parseFloat(e.style.top), parseFloat(e.style.top) + 60]);
-      for (let y = 0; y < docH - vh; y += vh / 2) {
-        if (got().some(([t, b]) => b > y + 20 && t < y + vh - 20) || [...document.querySelectorAll('.farm img, img.peek')].some(e => { const r = e.getBoundingClientRect(), t = r.top + sy; return r.bottom + sy > y + 20 && t < y + vh - 20; })) continue;
-        const a = A[order[n++ % A.length]], h = Math.round(a[1] * k * .55), w = Math.round(h * 1.4);
-        let spot = null;
-        for (let yy = y + vh * .3; yy < y + vh * .8 && !spot; yy += 8) for (let x = W - w - 6; x > 6 && !spot; x -= 8) if (free(x, yy, w, h)) spot = [x, yy];
-        if (!spot) spot = [W - w - 6, y + vh * .5];
-        const sp = document.createElement('span'); sp.className = 'rm look'; sp.style.cssText = 'left:' + spot[0] + 'px;top:' + spot[1] + 'px';
-        const im = document.createElement('img'); im.src = a[0]; im.alt = ''; im.draggable = false; im.style.height = h + 'px'; im.style.setProperty('--mv', 'hop');
-        sp.appendChild(im); lay.appendChild(sp);
-      }
-      document.body.appendChild(lay);
-    };
-    if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches || true) {
-      [1200, 4500].forEach(t => this._roamT.push(setTimeout(roam, t)));
-      let lw = innerWidth; this._roamR = () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(this._roamRT); this._roamRT = setTimeout(roam, 400); };
-      addEventListener('resize', this._roamR);
-    }
+    this._wk = () => { cancelAnimationFrame(this._wkF); this._wkF = requestAnimationFrame(() => {
+      const vh = innerHeight;
+      document.querySelectorAll('.wk').forEach(w => {
+        const box = w.parentElement.getBoundingClientRect(); if (box.bottom < -200 || box.top > vh + 200) return;
+        const p = Math.min(1, Math.max(0, (vh * .9 - box.top) / (vh * .75)));
+        const iw = w.firstChild.offsetWidth, ih = w.firstChild.offsetHeight, m = w.dataset.m || 'walk', st = Math.sin(p * Math.PI * 14);
+        let X = 0, Y = 0;
+        if (w.classList.contains('x')) { X = Math.max(0, box.width - 40 - iw); Y = 0; }
+        else { const svg = w.parentElement.querySelector('svg'), sr = svg.getBoundingClientRect(), aL = sr.left - box.left, aR = sr.right - box.left, x0 = w.offsetLeft; X = w.classList.contains('r') ? -Math.max(0, x0 - (aR + 18)) : Math.max(0, (aL - 18) - (x0 + iw)); Y = Math.max(0, box.height - ih - 16); }
+        let x = p * X, y = p * Y, r = 0, sx = 1, sy = 1, o = 1;
+        if (m === 'walk') { y -= Math.abs(st) * 6; r = st * 5; }
+        else if (m === 'skate') { r = -8 * Math.sign(X || 1) + Math.sin(p * 9) * 3; y += Math.sin(p * 6) * 3; }
+        else if (m === 'somersault') { r = p * 360 * Math.sign(X || 1); y -= Math.sin(p * Math.PI) * 22; }
+        else if (m === 'bounce') { const b = Math.abs(Math.sin(p * Math.PI * 4)); y -= b * 30; sy = .86 + b * .2; sx = 1.1 - b * .12; }
+        else if (m === 'lookback') { x = Math.min(p, .6) / .6 * X; y = Math.min(p, .6) / .6 * Y; if (p > .6) { sx = -1; r = Math.sin((p - .6) * 30) * 4; } else { y -= Math.abs(st) * 5; r = st * 4; } }
+        else if (m === 'dance') { x = p * X * .6; r = Math.sin(p * Math.PI * 10) * 14; y -= Math.abs(Math.sin(p * Math.PI * 10)) * 10; }
+        else if (m === 'spin') { sx = Math.cos(p * Math.PI * 6); if (Math.abs(sx) < .08) sx = .08 * Math.sign(sx || 1); y -= Math.abs(st) * 4; }
+        else if (m === 'peekaboo') { x = Math.max(0, p - .25) / .75 * X * .7; const up = Math.min(1, p / .25); o = up; y = (1 - up) * 26 + Math.max(0, p - .25) / .75 * Y * .7; r = p > .25 ? Math.sin(p * Math.PI * 12) * 8 : 0; }
+        y = Math.min(Math.max(y, 0), Y);
+        w.style.opacity = o.toFixed(2);
+        w.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) rotate(' + r.toFixed(1) + 'deg) scale(' + sx.toFixed(2) + ',' + sy.toFixed(2) + ')';
+      });
+    }); };
+    addEventListener('scroll', this._wk, { passive: true }); addEventListener('resize', this._wk); setTimeout(this._wk, 300); setTimeout(this._wk, 1500);
     this.cfStarted = Date.now();
     if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this._ck = (e) => { const t = e.target; if (!t.closest || t.closest('button, a, input, textarea, select, svg, video, [contenteditable], .no-cf, .farm, .peek, .roam')) return; this.burst(e.clientX, e.clientY); };
+      this._ck = (e) => { const t = e.target; if (!t.closest || t.closest('button, a, input, textarea, select, svg, video, [contenteditable], .no-cf, .farm, .peek, .wk')) return; this.burst(e.clientX, e.clientY); };
       document.addEventListener('click', this._ck);
     }
     setTimeout(() => { if (!('IntersectionObserver' in window)) return; this._io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { rootMargin: '300px' }); document.querySelectorAll('video').forEach(v => this._io.observe(v)); }, 500); }
