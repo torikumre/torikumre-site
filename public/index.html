@@ -179,7 +179,7 @@ a.btn,button.btn,.cfact a{font-size:15px!important}
 }
 
 @media (max-width:560px){
-svg.draw{width:min(170px,48vw)!important;height:auto!important}
+svg.draw{width:min(120px,36vw)!important;height:auto!important;margin:8px auto 34px!important}
 p.disp{font-size:26px!important;line-height:1.3!important}
 header a.btn{white-space:nowrap;font-size:15px!important;padding:8px 16px!important}
 .pol.reel{padding:10px 22px 6px!important}
@@ -189,6 +189,8 @@ header a.btn{white-space:nowrap;font-size:15px!important;padding:8px 16px!import
 svg.draw path{animation:none!important;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.55,.1,.3,1)}
 svg.draw.on path{stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){svg.draw path{stroke-dashoffset:0;transition:none}}
+svg.draw{margin-bottom:24px!important}
+[aria-label="It's all possible, okay?"]{line-height:1.25!important;margin-top:18px!important}
 </style><style>
 body{margin:0}
 .hero{text-align:left;padding:10px 0 0;user-select:none;-webkit-user-select:none}
@@ -324,6 +326,7 @@ input,textarea{font-size-adjust:.56}
 .msc *,.mbc *{font-size-adjust:none!important}
 
 @media (max-width:560px){.dz *,.gz *{font-size-adjust:.5!important}.dz .chip,.gz .chip{font-size:13px!important;padding:5px 10px!important;min-height:30px!important}.cnt span{font-size:11px!important;line-height:1.05}.cnt b{font-size:14px!important}}
+svg[viewBox="0 0 400 300"] .ln{filter:url(#pencil2a)!important}svg[viewBox="0 0 600 360"] .ln{filter:url(#pencil2b)!important}svg[viewBox="0 0 600 600"] .ln{filter:url(#pencil2c)!important}
 </style>
 </head>
 <body>
@@ -652,7 +655,7 @@ input,textarea{font-size-adjust:.56}
 </div>
 </script><script type="text/x-template" id="tpl-Gizmos5">
 <div class="gz" style="font-family: 'Montserrat', system-ui, sans-serif; color: #1F2A5C; max-width: 760px; margin: 0 auto; text-align: center">
-<svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="pencil2" filterUnits="userSpaceOnUse" x="-60" y="-60" width="800" height="800"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><filter id="pencil2" filterUnits="userSpaceOnUse" x="-60" y="-60" width="800" height="800"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="pencil2a" filterUnits="userSpaceOnUse" x="-8" y="-8" width="416" height="316"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="pencil2b" filterUnits="userSpaceOnUse" x="-8" y="-8" width="616" height="376"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="pencil2c" filterUnits="userSpaceOnUse" x="-8" y="-8" width="616" height="616"><feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="4" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button class="chip" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.label}}</button></sc-for></div>
 
 <sc-if value="{{gzColor}}" hint-placeholder-val="{{ true }}">
