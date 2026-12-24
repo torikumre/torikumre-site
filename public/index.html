@@ -7,7 +7,7 @@
 <meta name="description" content="Dancer, choreographer, director, cinematographer, designer, closer, founder, gardener, creative problem solver. Monterey Bay.">
 <meta name="theme-color" content="#FFFAF3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;600;700;900&family=Caveat:wght@600&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;600;700;900&family=Caveat:wght@600&family=Chicle&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400;700;900&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;400;700;900&family=Chicle&display=swap" rel="stylesheet">
 <style>[data-ev-click]{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 :root{--L:clamp(32px,4.6vw,44px);--M:18px;--S:14px}.lbl{font-weight:900!important;letter-spacing:-.035em!important;text-transform:lowercase}h1,h2,h3{line-height:1.12!important}
 body{margin:0;background:#FFFAF3;overflow-x:hidden}
@@ -123,12 +123,27 @@ button.box{-webkit-appearance:none;appearance:none;border:0;font-family:inherit;
 .cferr{margin:0;font-size:var(--S);font-weight:700;color:#b4442a}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
 .cfdone{background:#fff;border:2.5px solid #121113;border-radius:20px;padding:22px 24px;box-shadow:4px 5px 0 #FFA585}
+
+/* bratz-style display type, in our colors */
+.disp,h1 .hl,h2 .hl,h3 .hl,.bz,[style*="font-weight: 900"]:not(.msc *):not(.mbc *){font-family:'Chicle','Montserrat',cursive!important;font-weight:400!important;letter-spacing:.015em!important;font-style:normal!important}
+h1 .hl,h2 .hl,h3 .hl{font-size:1.18em;line-height:.9}
+
+.tchar{display:block;height:auto;user-select:none;-webkit-user-drag:none;pointer-events:auto;filter:drop-shadow(0 10px 14px rgba(18,17,19,.12));transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){.tchar{animation:tfloat 6s ease-in-out infinite;transition:scale .5s cubic-bezier(.3,1.6,.5,1)}.tchar:hover{scale:1.05}}
+@keyframes tfloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.t-hero{float:right;height:clamp(200px,34vw,380px);width:auto;margin:clamp(20px,4vw,40px) 0 0 16px;shape-outside:margin-box}
+.t-right{float:right;height:clamp(170px,24vw,260px);width:auto;margin:0 0 8px 16px}
+.t-sm{height:clamp(150px,20vw,220px)}
+.t-sit{height:clamp(170px,22vw,240px);animation-delay:-2s}
+.t-peekwrap{display:flex;justify-content:flex-end;height:clamp(120px,16vw,170px);overflow:hidden;margin-top:-20px;margin-bottom:-4px;padding-right:8%}
+.t-peek{height:clamp(240px,32vw,340px);width:auto;animation:none!important}
+@media (max-width:560px){.t-hero{height:190px;margin-top:8px}.t-right{height:150px}.t-sm{height:130px}.t-peekwrap{padding-right:4%}}
 </style><style>
 body{margin:0}
 .hero{text-align:left;padding:10px 0 0;user-select:none;-webkit-user-select:none}
 .row{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 .35em;font-family:'Montserrat',sans-serif;font-weight:900;letter-spacing:-.02em;font-size:min(11vw,150px,calc((100vw - 32px) / 6.9));line-height:1}
 .wd{display:inline-flex;white-space:nowrap}
-.mag{display:inline-block;padding:0 .02em;-webkit-text-stroke:.045em #121113;paint-order:stroke fill;text-shadow:.04em .05em 0 #121113;cursor:grab;touch-action:none;transform:rotate(var(--r));animation:drop .9s cubic-bezier(.3,1.5,.5,1) both;transition:color .2s}
+.mag{font-family:'Chicle','Montserrat',cursive!important;font-weight:400!important;letter-spacing:.01em;display:inline-block;padding:0 .02em;-webkit-text-stroke:.045em #121113;paint-order:stroke fill;text-shadow:.04em .05em 0 #121113;cursor:grab;touch-action:none;transform:rotate(var(--r));animation:drop .9s cubic-bezier(.3,1.5,.5,1) both;transition:color .2s}
 .mag{transition:color .2s,translate .35s cubic-bezier(.3,1.6,.5,1),scale .35s cubic-bezier(.3,1.6,.5,1),text-shadow .35s cubic-bezier(.3,1.6,.5,1)}
 .mag:hover{translate:0 -.07em;scale:1.08;text-shadow:.07em .12em 0 #121113}
 .mag.landed{animation:none}
@@ -145,7 +160,7 @@ body{margin:0}
 .ctl span{font-family:'Montserrat',sans-serif;font-size:18px}
 @media (prefers-reduced-motion:reduce){.mag{animation:none!important;transition:none!important}}
 .hh{font-family:'Montserrat',sans-serif;font-size:var(--L,clamp(32px,4.6vw,44px));line-height:1.1;color:#121113;margin:0 0 .35em;text-align:left}.h1s{font-weight:400}.h2s{font-weight:200}
-.row{font-size:min(150px,calc((min(100vw, 1000px) - 44px) / 6.9))!important}
+.row{font-size:min(190px,calc((min(100vw, 1000px) - 44px) / 5.05))!important}
 </style><style>
 body{margin:0}
 .sb{position:relative;height:680px;max-width:1000px;margin:0 auto;touch-action:pan-y}
@@ -170,7 +185,7 @@ body{margin:0}
 .cnt.cur{box-shadow:0 0 0 3px #FFA585}.cnt.beat{background:#FFD597;transform:translateY(-3px)}
 
 @media (max-width:560px){
-.dz svg{max-width:168px!important}
+
 .cnts{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:4px 0 10px}
 .cnt{min-height:0;padding:4px 3px 5px;border-radius:9px}
 .cnt b{font-size:15px;line-height:1.1}
@@ -178,6 +193,11 @@ body{margin:0}
 .dz .chip{font-size:12px;padding:6px 10px;min-height:32px;border-width:2px}
 .dz .hand{font-size:13px!important;margin-top:8px!important}
 }
+
+.stage{position:relative;height:280px;display:flex;align-items:flex-end;justify-content:center;margin:0 auto 6px;overflow:visible}
+.stage .floor{position:absolute;bottom:2px;left:50%;width:170px;height:18px;margin-left:-85px;border-radius:50%;background:#FFA585;opacity:.45}
+.stage .tori{position:relative;height:262px;width:auto;transform-origin:50% 100%;will-change:transform;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 8px rgba(18,17,19,.12))}
+@media (max-width:560px){.stage{height:200px}.stage .tori{height:188px}.stage .floor{width:120px;margin-left:-60px;height:14px}}
 </style><style>
 :root{--L:clamp(32px,4.6vw,44px);--M:18px;--S:14px}.lbl{-webkit-text-stroke:1.3px currentColor;paint-order:stroke fill}h1,h2,h3{line-height:1.12!important}
 body{margin:0}
@@ -205,6 +225,7 @@ body{margin:0}
 <header id="top" style="max-width: 1000px; margin: 0 auto; padding: 56px 20px 0; text-align: left; position: relative">
 <dc-import name="Hero4" hint-size="100%,400px"></dc-import>
 <a class="btn" href="https://instagram.com/torikumre" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; padding: 10px 20px; border: 2.5px solid currentColor; border-radius: 999px; text-decoration: none; font-size: var(--S); font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>follow @torikumre on IG ↗</a>
+<img class="tchar t-hero" src="assets/tori1.webp" alt="Cartoon Tori throwing a peace sign" loading="lazy" decoding="async" draggable="false">
 <h1 style="margin: clamp(48px, 6vw, 72px) 0 0; max-width: 820px; font-size: var(--L); line-height: 1.18; text-wrap: balance">I've always been better at <span class="hl" style="--h: #FFA585">building</span> than pretending.</h1>
 <p style="margin: 22px 0 0; max-width: 600px; font-size: var(--M); line-height: 1.6; color: #121113">Dancer, choreographer, director, cinematographer, designer, closer, founder, gardener, creative problem solver. I've seen the guts of the system, flipped it, and now I build new ones.</p>
 <div style="display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 3vw, 36px); margin: 56px auto 0; flex-wrap: wrap">
@@ -324,7 +345,7 @@ body{margin:0}
 
 <section class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 20px">
 <div style="max-width: 620px">
-<span class="hand lbl" style="font-size: var(--L); line-height: 1">off-grid</span>
+<img class="tchar t-right t-sm" src="assets/tori9.webp" alt="Cartoon Tori leaning forward with hands on her knees" loading="lazy" decoding="async" draggable="false"><span class="hand lbl" style="font-size: var(--L); line-height: 1">off-grid</span>
 <h2 style="margin: 6px 0 12px; font-size: var(--L); line-height: 1.15; font-weight: 700">After working on farms: off-grid</h2>
 <p style="margin: 0; font-size: var(--M); line-height: 1.55">picking herbs n feeding goats n unlearning capitalism. The realization is that <span class="hl" style="--h: #FFA585">slow-living is the answer</span> 2 most of our problems. As we are so <span class="hl" style="--h: #FFEDA0">overstimulated</span> + constantly involved in <span class="hl" style="--h: #FFBD8E">short-term pleasures</span>.. I'm here to tell you that <span class="hl" style="--h: #FFA585">long-term joy</span> is out there n <span class="hl" style="--h: #FFEDA0">everyone deserves</span> 2 wake up every morning and feel just that: <span class="hl" style="--h: #FFBD8E">JOY</span></p>
 </div>
@@ -338,7 +359,7 @@ body{margin:0}
 <svg class="draw" viewBox="0 0 300 200" width="300" height="200" style="display: block; margin: 0 auto" aria-hidden="true"><path class="ln" pathLength="1" d="M150 4 C150 70 60 60 80 110 S 220 150 150 196"></path></svg>
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 0 20px">
-<span class="hand lbl" style="font-size: var(--L); line-height: 1">always building</span>
+<img class="tchar t-right" src="assets/tori8.webp" alt="Cartoon Tori carrying a vintage computer" loading="lazy" decoding="async" draggable="false"><span class="hand lbl" style="font-size: var(--L); line-height: 1">always building</span>
 <h2 style="margin: 6px 0 12px; font-size: var(--L); line-height: 1.15; font-weight: 700">Never stopped creating. ever.</h2>
 <p style="margin: 0; font-size: var(--M); line-height: 1.55; max-width: 620px">Even when I was broke, burned out, or rebuilding from PTSD. I kept <span class="hl" style="--h: #FFA585">creating 25/8</span></p>
 <p class="hand" style="margin: 14px 0 0; font-size: var(--M)">swipe the photos →</p>
@@ -367,7 +388,8 @@ body{margin:0}
 <span class="hand lbl" style="font-size: var(--L); line-height: 1">what I'm building</span>
 <h2 style="margin: 6px auto 36px; font-size: var(--L); line-height: 1.15; font-weight: 700; max-width: 640px">Two things I run right now.</h2>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 36px; row-gap: 16px">
+<div class="t-peekwrap"><img class="tchar t-peek" src="assets/tori5.webp" alt="Cartoon Tori in a utility vest and work lanyard, hands on hips" loading="lazy" decoding="async" draggable="false"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 36px; row-gap: 16px; position: relative; z-index: 1">
 <div class="bcol">
 <div class="msc">
 <div class="msin">
@@ -419,7 +441,7 @@ body{margin:0}
 </div>
 </section>
 <section aria-label="Camera roll" style="max-width: 1000px; margin: 0 auto; padding: 100px 20px 0">
-<span class="hand lbl" style="font-size: var(--L); line-height: 1">camera roll</span>
+<img class="tchar t-right t-sm" src="assets/tori4.webp" alt="Cartoon Tori crouching to pick up her camera" loading="lazy" decoding="async" draggable="false"><span class="hand lbl" style="font-size: var(--L); line-height: 1">camera roll</span>
 <p class="hand" style="margin: 8px 0 0; font-size: var(--M)">baby me to now. swipe →</p>
 </section>
 <div style="overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch"><div style="display: flex; gap: 28px; width: max-content; padding: 30px max(5vw, 20px) 40px; align-items: flex-start">
@@ -437,7 +459,7 @@ body{margin:0}
 <section id="contact" style="scroll-margin-top: 80px; max-width: 1000px; margin: 0 auto; padding: 120px 20px 100px; display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: center; gap: 48px">
 <figure class="pol" style="--t: var(--r6); --r: -5deg; flex: 0 1 240px; height: 340px; margin: 0"><img loading="lazy" decoding="async" src="assets/pup.jpg" alt="A French bulldog licking a mop"><figcaption class="hand" style="position: absolute; bottom: 6px; left: 0; right: 0; text-align: center; font-size: var(--M)">studio assistant approves</figcaption></figure>
 <div style="flex: 1 1 380px; min-width: 0">
-<h2 style="margin: 0 0 14px; font-size: var(--L); line-height: 1.1; font-weight: 700">If you read this far lol my goodness you must be a bit obsessed huh?</h2>
+<img class="tchar t-right t-sit" src="assets/tori6.webp" alt="Cartoon Tori sitting on a box with a daisy" loading="lazy" decoding="async" draggable="false"><h2 style="margin: 0 0 14px; font-size: var(--L); line-height: 1.1; font-weight: 700">If you read this far lol my goodness you must be a bit obsessed huh?</h2>
 <p style="margin: 0 0 28px; font-size: var(--M); line-height: 1.55">hahahaha actually lemme tell you, I absolutely love any n all <span class="hl" style="--h: #FFBD8E">feedback</span> + also.. always looking for other <span class="hl" style="--h: #FFA585">grounded individuals</span> 2 join the team. Msg me!</p>
 <sc-if value="{{cfOpen}}">
 <div class="cform">
@@ -492,15 +514,7 @@ body{margin:0}
 </div>
 </script><script type="text/x-template" id="tpl-Dance4">
 <div class="dz">
-<svg ref="{{svgRef}}" viewBox="0 0 220 260" style="width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto" role="img" aria-label="A little cartoon Tori dancing your 8-count">
-<ellipse class="shadow" cx="110" cy="250" rx="34" ry="5" fill="#FFA585"></ellipse>
-<path d="M16 250 H204" stroke="#121113" stroke-width="2.5" stroke-linecap="round"></path>
-<g class="hairg"><path d="M-18 -2 C-22 -26 22 -26 18 -2 C21 16 20 34 13 44 L-13 44 C-20 34 -21 16 -18 -2 Z" fill="#121113"></path></g>
-<line class="i-lth" stroke="#121113" stroke-width="15" stroke-linecap="round"></line><line class="c-lth" stroke="#FFA585" stroke-width="8" stroke-linecap="round"></line><line class="i-lsh" stroke="#121113" stroke-width="15" stroke-linecap="round"></line><line class="c-lsh" stroke="#FFA585" stroke-width="8" stroke-linecap="round"></line><line class="i-rth" stroke="#121113" stroke-width="15" stroke-linecap="round"></line><line class="c-rth" stroke="#FFA585" stroke-width="8" stroke-linecap="round"></line><line class="i-rsh" stroke="#121113" stroke-width="15" stroke-linecap="round"></line><line class="c-rsh" stroke="#FFA585" stroke-width="8" stroke-linecap="round"></line><circle class="footl" r="6" fill="#121113"></circle><circle class="footr" r="6" fill="#121113"></circle>
-<path class="torso" fill="#FFD597" stroke="#121113" stroke-width="3.5" stroke-linejoin="round"></path>
-<line class="i-lua" stroke="#121113" stroke-width="12" stroke-linecap="round"></line><line class="c-lua" stroke="#FFD597" stroke-width="6" stroke-linecap="round"></line><line class="i-lfa" stroke="#121113" stroke-width="12" stroke-linecap="round"></line><line class="c-lfa" stroke="#FFD597" stroke-width="6" stroke-linecap="round"></line><line class="i-rua" stroke="#121113" stroke-width="12" stroke-linecap="round"></line><line class="c-rua" stroke="#FFD597" stroke-width="6" stroke-linecap="round"></line><line class="i-rfa" stroke="#121113" stroke-width="12" stroke-linecap="round"></line><line class="c-rfa" stroke="#FFD597" stroke-width="6" stroke-linecap="round"></line><circle class="handl" r="5" fill="#FFA585" stroke="#121113" stroke-width="2.5"></circle><circle class="handr" r="5" fill="#FFA585" stroke="#121113" stroke-width="2.5"></circle>
-<g class="headg"><circle r="17" fill="#FFA585" stroke="#121113" stroke-width="3.5"></circle><path d="M-17 -3 C-16 -22 16 -22 17 -3 C10 -9 -2 -11 -17 -3 Z" fill="#121113"></path><circle cx="-6" cy="3" r="2" fill="#121113"></circle><circle cx="6" cy="3" r="2" fill="#121113"></circle><path d="M-5 9 Q0 13 5 9" fill="none" stroke="#121113" stroke-width="2.2" stroke-linecap="round"></path><circle cx="-10" cy="8" r="3" fill="#FFD597" opacity=".7"></circle><circle cx="10" cy="8" r="3" fill="#FFD597" opacity=".7"></circle></g>
-</svg>
+<div class="stage" ref="{{svgRef}}" role="img" aria-label="Cartoon Tori dancing your 8-count"><div class="floor"></div><img class="tori" src="assets/tori1.webp" alt="" draggable="false"></div>
 <div class="cnts"><sc-for list="{{counts}}" as="c" hint-placeholder-count="8"><button class="{{c.cls}}" onClick="{{c.pick}}"><b>{{c.c}}</b><span>{{c.name}}</span></button></sc-for></div>
 <div class="mvs" style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: center"><sc-for list="{{moves}}" as="m" hint-placeholder-count="14"><button class="chip" onClick="{{m.pick}}">{{m.label}}</button></sc-for></div>
 <div class="acts" style="display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 12px">
@@ -706,53 +720,54 @@ class Component extends DCLogic {
     this.preview = 'ready'; this.prevPreview = 'ready'; this.ps = 0; this.lastKey = 'ready';
   }
   componentWillUnmount() { cancelAnimationFrame(this.raf); }
-  componentDidMount() { setTimeout(() => { if (!this.started) { const el = document.querySelector('.dz svg'); if (el) { this.svg = el; this.root = el.closest('.dz'); this.start(); } } }, 60); }
+  componentDidMount() { setTimeout(() => { if (!this.started) { const el = document.querySelector('.dz .stage'); if (el) { this.svg = el; this.root = el.closest('.dz'); this.start(); } } }, 60); }
   start() {
-    if (this.started) return; this.started = true;
-    const q = (x) => this.svg.querySelector(x);
-    this.el = {}; ['lua','lfa','rua','rfa','lth','lsh','rth','rsh'].forEach(k => { this.el[k] = [q('.c-' + k), q('.i-' + k)]; });
-    ['torso','hairg','headg','shadow','footl','footr','handl','handr'].forEach(k => { this[k] = q('.' + k); });
+    if (this.started || !this.svg) return; this.started = true;
+    this.img = this.svg.querySelector('.tori');
+    this.src = { 1: 'assets/tori1.webp', 2: 'assets/tori2.webp', 3: 'assets/tori3.webp', 4: 'assets/tori4.webp', 7: 'assets/tori7.webp', 8: 'assets/tori8.webp', 9: 'assets/tori9.webp' };
+    Object.values(this.src).forEach(u => { const i = new Image(); i.src = u; });
+    this.POSE = { ready: 1, hairflip: 7, frame: 2, hairgrab: 3, headtoss: 1, kneepop: 9, droplow: 4, point: 7, hips: 1, armhit: 2, kick: 8, hippop: 9, wings: 3, crossup: 2, jump: 1 };
+    this.MIRROR = { hips: true, crossup: true };
+    this.cur = 1; this.swapT = 0;
     const loop = (now) => { this.tick(now); this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop);
   }
   tick(now) {
-    let key, prev, frac, groove = 0;
+    let key, frac, groove = 0;
     const seq = this.state.seq;
     if (this.playing) {
       const e = now - this.t0, b = Math.floor(e / this.BEAT), i = b % 8; frac = (e % this.BEAT) / this.BEAT;
-      key = seq[i] || 'ready'; prev = seq[(i + 7) % 8] || 'ready';
+      key = seq[i] || 'ready';
       if (i !== this.lastI) { this.lastI = i; const cs = this.root && this.root.querySelectorAll('.cnt'); if (cs) cs.forEach((c, j) => c.classList.toggle('beat', j === i)); }
       groove = Math.abs(Math.sin(Math.PI * frac)) * 4;
-    } else { key = this.preview; prev = this.prevPreview; frac = Math.min((now - this.ps) / this.BEAT, 1); groove = Math.sin(now / 500) * 1.5; }
-    const t = Math.min(frac / .38, 1), k = 1 - Math.pow(1 - t, 3);
-    const A = this.P[prev], B = this.P[key], p = {};
-    for (const n in B) { const d = ((B[n] - A[n] + 540) % 360) - 180; p[n] = ['air','hx'].includes(n) ? A[n] + (B[n] - A[n]) * k : A[n] + d * k; }
-    if (key === 'jump') p.air = B.air * Math.sin(Math.PI * Math.min(frac / .7, 1));
-    this.draw(p, groove);
+    } else { key = this.preview || 'ready'; frac = Math.min((now - this.ps) / this.BEAT, 1); groove = (Math.sin(now / 500) + 1) * .8; }
+    this.draw(key, frac, groove, now);
   }
-  draw(p, groove) {
-    const rad = (a) => a * Math.PI / 180, pt = (x, y, a, L) => [x + Math.sin(rad(a)) * L, y + Math.cos(rad(a)) * L];
-    const dx = Math.sin(rad(p.tor)), dy = Math.cos(rad(p.tor)), px = dy, py = -dx;
-    const hipL = [px * 9, py * 9], hipR = [-px * 9, -py * 9];
-    const lk = pt(hipL[0], hipL[1], p.lth, 36), lf = pt(lk[0], lk[1], p.lsh, 36), rk = pt(hipR[0], hipR[1], p.rth, 36), rf = pt(rk[0], rk[1], p.rsh, 36);
-    const hy = 243 - Math.max(lf[1], rf[1]) + groove - p.air, hx = 110 + p.hx;
-    const T = (v) => [hx + v[0], hy + v[1]];
-    const H = [hx, hy], S = [hx + dx * 48, hy + dy * 48];
-    const Ls = [S[0] + px * 13, S[1] + py * 13], Rs = [S[0] - px * 13, S[1] - py * 13];
-    const Lh = [hx + px * 12, hy + py * 12], Rh = [hx - px * 12, hy - py * 12];
-    const f = (v) => v[0].toFixed(1) + ' ' + v[1].toFixed(1);
-    this.torso.setAttribute('d', 'M' + f(Ls) + ' L' + f(Rs) + ' L' + f(Rh) + ' L' + f(Lh) + ' Z');
-    const le = pt(Ls[0], Ls[1], p.lua, 28), lh = pt(le[0], le[1], p.lfa, 26), re = pt(Rs[0], Rs[1], p.rua, 28), rh = pt(re[0], re[1], p.rfa, 26);
-    const seg = { lth: [T(hipL), T(lk)], lsh: [T(lk), T(lf)], rth: [T(hipR), T(rk)], rsh: [T(rk), T(rf)], lua: [Ls, le], lfa: [le, lh], rua: [Rs, re], rfa: [re, rh] };
-    for (const n in seg) { const [a, b] = seg[n]; this.el[n].forEach(l => { if (!l) return; l.setAttribute('x1', a[0].toFixed(1)); l.setAttribute('y1', a[1].toFixed(1)); l.setAttribute('x2', b[0].toFixed(1)); l.setAttribute('y2', b[1].toFixed(1)); }); }
-    const put = (el, v) => { el.setAttribute('cx', v[0].toFixed(1)); el.setAttribute('cy', v[1].toFixed(1)); };
-    put(this.footl, T(lf)); put(this.footr, T(rf)); put(this.handl, lh); put(this.handr, rh);
-    const N = [S[0] + dx * 6, S[1] + dy * 6], ha = p.tor + p.hd, Hd = pt(N[0], N[1], ha, 17);
-    const tr = 'translate(' + f(Hd).replace(' ', ' ') + ') rotate(' + (180 - ha).toFixed(1) + ')';
-    this.headg.setAttribute('transform', tr); this.hairg.setAttribute('transform', tr);
-    this.shadow.setAttribute('rx', (34 * Math.max(.4, 1 - p.air / 60)).toFixed(1));
+  draw(key, frac, groove, now) {
+    if (!this.img) return;
+    const pose = this.POSE[key] || 1;
+    if (pose !== this.cur) { this.cur = pose; this.swapT = now; }
+    if (this.img.getAttribute('src') !== this.src[pose]) this.img.setAttribute('src', this.src[pose]);
+    const S = Math.sin(Math.PI * frac), W = Math.sin(2 * Math.PI * frac);
+    let tx = 0, ty = -groove * 2, rot = 0, sx = this.MIRROR[key] ? -1 : 1, sy = 1;
+    if (key === 'ready') rot = Math.sin(now / 650) * 1.5;
+    else if (key === 'hairflip') { rot = -10 * S; tx = -8 * S; }
+    else if (key === 'frame') { rot = 3 * W; }
+    else if (key === 'hairgrab') { rot = -5 * S; ty -= 4 * S; }
+    else if (key === 'headtoss') { rot = 8 * W; }
+    else if (key === 'kneepop') { ty += 12 * S; rot = -4 * S; }
+    else if (key === 'droplow') { ty += 8 * S; sy = 1 - .04 * S; }
+    else if (key === 'point') { rot = -6 * S; tx = 6 * S; }
+    else if (key === 'hips') { rot = 4 * W; tx = 6 * W; }
+    else if (key === 'armhit') { rot = 7 * S; tx = 10 * S; }
+    else if (key === 'kick') { rot = -8 * S; ty -= 6 * S; }
+    else if (key === 'hippop') { tx = 18 * S; rot = 6 * S; }
+    else if (key === 'wings') { sy = 1 + .04 * S; rot = 3 * W; }
+    else if (key === 'crossup') { rot = -4 * W; }
+    else if (key === 'jump') { ty -= 46 * Math.sin(Math.PI * Math.min(frac / .7, 1)); }
+    const pop = 1 + .07 * (1 - Math.min((now - this.swapT) / 200, 1));
+    this.img.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (sx * pop).toFixed(3) + ',' + (sy * pop).toFixed(3) + ')';
   }
-  show(k) { this.prevPreview = this.preview; this.preview = k; this.ps = performance.now(); }
   renderVals() {
     const st = this.state;
     return {
