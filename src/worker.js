@@ -39,7 +39,7 @@ const card = inner => `<table role="presentation" width="100%" cellpadding="0" c
 const P = (t, mb = 14) => `<p style="margin:0 0 ${mb}px;font:400 18px/1.6 ${FONT};color:${INK}">${t}</p>`;
 const squiggle = `<img src="${SITE}/email-squiggle.png" width="300" alt="" style="display:block;width:300px;max-width:100%;height:auto;border:0;margin:0 auto">`;
 
-function shell(inner, preheader = '') {
+function shell(inner, preheader = '', hero = null) {
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;600;700&family=The+Girl+Next+Door&display=swap" rel="stylesheet">
 <style>@media (max-width:480px){.px{padding-left:20px!important;padding-right:20px!important}}</style></head>
@@ -53,11 +53,11 @@ function shell(inner, preheader = '') {
 </tr></table></td></tr>
 <tr><td class="px" style="padding:22px 24px 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
-<td style="vertical-align:bottom;padding-bottom:4px;font:400 30px/1.1 ${FONT};color:${INK};letter-spacing:-.02em">Hi hi, <span style="font-weight:200">I'm</span></td>
+${hero || `<td style="vertical-align:bottom;padding-bottom:4px;font:400 30px/1.1 ${FONT};color:${INK};letter-spacing:-.02em">Hi hi, <span style="font-weight:200">I'm</span></td>
 <td align="right" style="vertical-align:bottom"><img src="${SITE}/email-heroduck.png" width="92" alt="" style="display:block;width:92px;height:auto;border:0"></td>
 </tr></table>
 <a href="${SITE}" style="text-decoration:none"><img src="${SITE}/email-wordmark.png" width="340" alt="@torikumre" style="display:block;width:340px;max-width:100%;height:auto;border:0;margin:4px 0 0 -4px"></a>
-</td></tr>
+`}</td></tr>
 ${inner}
 <tr><td style="padding:36px 0 0"><img src="${SITE}/email-ducks.gif" width="560" alt="" style="display:block;width:100%;max-width:560px;height:auto;border:0"></td></tr>
 <tr><td class="px" align="center" style="padding:22px 24px 36px">
@@ -102,14 +102,15 @@ function noteHtml(name, email, message) {
   const first = esc(name.split(' ')[0]);
   return shell(`
 <tr><td class="px" style="padding:18px 24px 0">
-<div style="font:400 19px/1.4 ${HW};color:${INK};letter-spacing:.02em"><b style="font-weight:400;${BOLD}">new</b> msg from the site, <b style="font-weight:400;${BOLD}">reply</b> whenever</div>
+<div style="font:400 20px/1.4 ${HW};color:${INK};letter-spacing:.02em">from <b style="font-weight:400;${BOLD}">${esc(name)}</b>, <b style="font-weight:400;${BOLD}">reply</b> whenever</div>
 </td></tr>
-<tr><td class="px" style="padding:34px 24px 0">
-${H2(`New msg from ${hl(esc(name), 32)}`)}
+<tr><td class="px" style="padding:30px 24px 0">
 ${card(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row('ur name', esc(name))}${row('ur email', `<a href="mailto:${esc(email)}" style="color:${INK}">${esc(email)}</a>`)}${row('ur msg', esc(message || '(no message)'), true)}</table>`)}
 </td></tr>
 <tr><td class="px" style="padding:26px 24px 0">${btn(`mailto:${esc(email)}`, `reply 2 ${first} &rarr;`)}
-<div style="font:400 14px/1.6 ${FONT};color:${MUTED};margin-top:14px">Or just hit reply. It goes straight to them.</div></td></tr>`, `${name}: ${message.slice(0, 80)}`);
+<div style="font:400 14px/1.6 ${FONT};color:${MUTED};margin-top:14px">Or just hit reply. It goes straight to them.</div></td></tr>`, `${name}: ${message.slice(0, 80)}`, `<td style="vertical-align:bottom;padding-bottom:6px;font:400 44px/1.05 ${FONT};color:${INK};letter-spacing:-.02em">New <span style="font-weight:200">msg</span></td>
+<td align="right" style="vertical-align:bottom"><img src="${SITE}/email-heroduck.png" width="92" alt="" style="display:block;width:92px;height:auto;border:0"></td>
+</tr></table>`);
 }
 
 async function contact(request, env) {
