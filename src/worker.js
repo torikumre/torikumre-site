@@ -113,6 +113,44 @@ ${card(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 </tr></table>`);
 }
 
+
+// Doodle + secret msg from the "play with me" gizmo, straight to Tori's inbox.
+function doodleHtml(msg, hasImg) {
+  return shell(`
+<tr><td class="px" style="padding:18px 24px 0">
+<div style="font:400 20px/1.4 ${HW};color:${INK};letter-spacing:.02em">someone <b style="font-weight:400;${BOLD}">drew</b> u something</div>
+</td></tr>
+<tr><td class="px" style="padding:30px 24px 0">
+${hasImg ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr><td style="background:#ffffff;border:2px solid ${INK};border-radius:16px;box-shadow:3px 4px 0 ${INK};padding:8px"><img src="cid:doodle" width="490" alt="their doodle" style="display:block;width:100%;max-width:490px;height:auto;border:0;border-radius:10px"></td></tr></table>` : ''}
+${msg ? `<div style="height:22px"></div>${card(`<div style="font:400 17px/1 ${HW};${BOLD};color:${INK};letter-spacing:.02em;margin-bottom:10px">secret msg</div><div style="font:400 16px/1.6 ${FONT};color:${INK};white-space:pre-wrap;word-break:break-word">${esc(msg)}</div>`)}` : ''}
+<div style="font:400 14px/1.6 ${FONT};color:${MUTED};margin-top:16px">Sent anonymously from the doodle gizmo. ${hasImg ? 'The drawing is attached too.' : ''}</div>
+</td></tr>`, msg ? `secret msg: ${msg.slice(0, 80)}` : 'someone drew u something', `<td style="vertical-align:bottom;padding-bottom:6px;font:400 44px/1.05 ${FONT};color:${INK};letter-spacing:-.02em">New <span style="font-weight:200">doodle</span></td>
+<td align="right" style="vertical-align:bottom"><img src="${SITE}/email-heroduck.png" width="92" alt="" style="display:block;width:92px;height:auto;border:0"></td>
+</tr></table>`);
+}
+
+async function doodle(request, env) {
+  let body;
+  try { body = await request.json(); } catch { return json(400, { ok: false }); }
+  const msg = clip(body && body.msg, 2000);
+  let png = typeof (body && body.png) === 'string' ? body.png : '';
+  if (png && (png.length > 1500000 || !/^[A-Za-z0-9+/=]+$/.test(png) || !png.startsWith('iVBORw0KGgo'))) png = '';
+  const started = Number(body && body.started) || 0;
+  if (started && Date.now() - started < 2000) return json(200, { ok: true });
+  if (!msg && !png) return json(422, { ok: false });
+  if (!env.RESEND_API_KEY) return json(500, { ok: false });
+  const payload = {
+    from: env.FROM_EMAIL || 'Tori Kumre <hi@torikumre.com>',
+    to: [env.TO_EMAIL || 'hi@torikumre.com'],
+    subject: `New doodle${msg ? ' + secret msg' : ''} · torikumre.com`,
+    html: doodleHtml(msg, !!png),
+    text: `Someone drew u something on torikumre.com.${msg ? `\n\nSecret msg:\n${msg}` : ''}${png ? '\n\n(doodle attached)' : ''}`
+  };
+  if (png) payload.attachments = [{ filename: 'doodle.png', content: png, content_id: 'doodle' }];
+  try { await send(env.RESEND_API_KEY, payload); return json(200, { ok: true }); }
+  catch (e) { console.log('doodle send failed', String(e)); return json(502, { ok: false }); }
+}
+
 async function contact(request, env) {
   let form;
   try { form = await request.formData(); } catch { return json(400, { ok: false, error: 'Something went sideways. Try again?' }); }
@@ -161,6 +199,10 @@ async function contact(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/doodle') {
+      if (request.method === 'POST') return doodle(request, env);
+      return json(405, { ok: false });
+    }
     if (url.pathname === '/api/contact') {
       if (request.method === 'POST') return contact(request, env);
       // Safe status check (never shows the key itself): /api/contact?check=1
