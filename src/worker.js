@@ -4,8 +4,9 @@
 // The FROM domain must be verified in Resend.
 
 const SITE = 'https://torikumre.com';
-const INK = '#121113', CREAM = '#FFFAF3', MUTED = '#6b6466';
-const PAL = ['#FFA585', '#FFB18A', '#FFBD8E', '#FFC993', '#FFD597', '#FFE19C', '#FFEDA0'];
+const INK = '#1F2A5C', CREAM = '#F3F9FE', MUTED = '#5B6690', LINE = '#D9E2FC';
+const PAL = ['#7589EE', '#9FC6F7', '#B5C3F0', '#C6E0FC', '#D9E2FC', '#DAECFD'];
+const HAND = "'The Girl Next Door','Comic Sans MS',cursive";
 const FONT = "Montserrat,'Helvetica Neue',Arial,sans-serif";
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -37,15 +38,16 @@ function stripe() {
 }
 
 function shell(inner, preheader = '') {
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700;900&display=swap" rel="stylesheet"></head>
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;700;900&family=The+Girl+Next+Door&display=swap" rel="stylesheet"></head>
 <body style="margin:0;padding:0;background:${CREAM}">
 <div style="display:none;max-height:0;overflow:hidden">${esc(preheader)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${CREAM}"><tr><td align="center" style="padding:28px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:2.5px solid ${INK};border-radius:20px;overflow:hidden">
 <tr><td>${stripe()}</td></tr>
+<tr><td align="center" style="padding:24px 28px 0"><a href="${SITE}"><img src="${SITE}/assets/email-logo.png" width="280" alt="victoria" style="display:block;width:280px;max-width:100%;height:auto;border:0"></a></td></tr>
 ${inner}
-<tr><td style="border-top:2px dashed #eadfd6;padding:20px 28px 24px">
-<div style="font:400 15px/1.4 ${FONT};color:${INK}">creating <b style="font-weight:900">25/8</b></div>
+<tr><td style="border-top:2px dashed ${LINE};padding:20px 28px 24px">
+<div style="font:400 17px/1.4 ${HAND};color:${INK}">creating <b>25/8</b></div>
 <div style="font:13px/1.7 ${FONT};color:${MUTED};margin-top:6px"><a href="${SITE}" style="color:${MUTED}">torikumre.com</a> &middot; <a href="https://instagram.com/torikumre" style="color:${MUTED}">@torikumre</a> &middot; Monterey Bay, CA</div>
 </td></tr>
 </table></td></tr></table></body></html>`;
@@ -59,25 +61,26 @@ function thanksHtml(first, message, date) {
   return shell(`
 <tr><td style="padding:26px 28px 0">
 <div style="font:700 11px/1.4 ${FONT};letter-spacing:.16em;color:${PAL[0]}">MSG RECEIVED &middot; ${esc(date).toUpperCase()}</div>
-<div style="font:400 30px/1.15 ${FONT};color:${INK};margin:14px 0 10px">Hi hi, <span style="font-weight:200">${esc(first)}.</span></div>
-${magnets('@torikumre', 24)}
+<div style="font:400 32px/1.15 ${FONT};color:${INK};margin:14px 0 4px">Hi hi, <span style="font-weight:200">${esc(first)}.</span></div>
+<div style="font:400 22px/1.3 ${HAND};color:${INK}">from <b>@torikumre</b></div>
 </td></tr>
 <tr><td style="padding:22px 28px 18px">
-<p style="margin:0 0 14px;font:16px/1.65 ${FONT};color:${INK}">Got ur msg ✦ thank u for reaching out. I read every single one myself, no bots, n I'll write back soon.</p>
-<p style="margin:0;font:16px/1.65 ${FONT};color:${INK}">In the meantime, come say hi on IG. That's where the <span style="background:${PAL[4]};padding:0 3px;font-weight:700">behind the scenes</span> lives.</p>
+<p style="margin:0 0 14px;font:16px/1.65 ${FONT};color:${INK}">Got ur msg, thank u for reaching out. I read every single one myself, no bots, n I'll write back soon.</p>
+<p style="margin:0;font:16px/1.65 ${FONT};color:${INK}">In the meantime, come say hi on IG. That's where the <span style="background:${PAL[3]};padding:0 4px;font:700 18px/1 ${HAND}">behind the scenes</span> lives.</p>
 </td></tr>
 ${quote}
 <tr><td style="padding:18px 28px 28px">
 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding-right:10px"><a href="https://instagram.com/torikumre" style="display:inline-block;background:${PAL[0]};color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px">@torikumre on IG &rarr;</a></td>
+<td style="padding-right:10px"><a href="https://instagram.com/torikumre" style="display:inline-block;background:${PAL[1]};color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px">@torikumre on IG &rarr;</a></td>
 <td><a href="${SITE}" style="display:inline-block;background:#ffffff;color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px">back 2 the site</a></td>
 </tr></table>
 </td></tr>
 <tr><td style="padding:0 28px 26px" align="center">
 <table role="presentation" cellpadding="0" cellspacing="0" style="background:#ffffff;border:1px solid #eee;box-shadow:0 10px 24px rgba(0,0,0,.08)"><tr><td style="padding:10px 10px 6px">
 <img src="${SITE}/assets/peace.jpg" width="220" alt="Tori throwing a peace sign" style="display:block;width:220px;height:auto;border:0">
-<div style="font:400 14px/1.4 ${FONT};color:${INK};text-align:center;padding:8px 0 4px">talk soon ✌︎</div></td></tr></table>
-</td></tr>`, `Got ur msg, ${first}. I'll write back soon.`);
+<div style="font:400 18px/1.4 ${HAND};color:${INK};text-align:center;padding:8px 0 4px">talk soon ✌︎</div></td></tr></table>
+</td></tr>
+<tr><td align="right" style="padding:0 28px 18px"><img src="${SITE}/assets/email-duck.png" width="88" alt="" style="display:inline-block;width:88px;height:auto;border:0"></td></tr>`, `Got ur msg, ${first}. I'll write back soon.`);
 }
 
 // Notification that lands in Tori's inbox.
@@ -87,10 +90,10 @@ function noteHtml(name, email, message) {
   return shell(`
 <tr><td style="padding:26px 28px 6px">
 <div style="font:700 11px/1.4 ${FONT};letter-spacing:.16em;color:${PAL[0]}">TORIKUMRE.COM &middot; MSG ME</div>
-<div style="font:400 28px/1.15 ${FONT};color:${INK};margin:12px 0 0">New msg from <span style="font-weight:900;background:${PAL[2]};padding:0 4px">${esc(name)}</span></div>
+<div style="font:400 28px/1.15 ${FONT};color:${INK};margin:12px 0 0">New msg from <span style="font-weight:900;background:${PAL[3]};padding:0 4px">${esc(name)}</span></div>
 </td></tr>
 <tr><td style="padding:14px 28px 8px"><table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${rows}</table></td></tr>
-<tr><td style="padding:10px 28px 26px"><a href="mailto:${esc(email)}" style="display:inline-block;background:${PAL[0]};color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px">reply 2 ${esc(name.split(' ')[0])} &rarr;</a>
+<tr><td style="padding:10px 28px 26px"><a href="mailto:${esc(email)}" style="display:inline-block;background:${PAL[1]};color:${INK};border:2.5px solid ${INK};border-radius:999px;font:700 15px/1 ${FONT};text-decoration:none;padding:13px 20px">reply 2 ${esc(name.split(' ')[0])} &rarr;</a>
 <div style="font:13px/1.6 ${FONT};color:${MUTED};margin-top:10px">Or just hit reply. It goes straight to them.</div></td></tr>`, `${name}: ${message.slice(0, 80)}`);
 }
 
@@ -116,7 +119,7 @@ async function contact(request, env) {
   try {
     await send(env.RESEND_API_KEY, {
       from: FROM, to: [TO], reply_to: email,
-      subject: `New msg from ${name} ✦ torikumre.com`,
+      subject: `New msg from ${name} · torikumre.com`,
       html: noteHtml(name, email, message),
       text: `New msg from torikumre.com\n\nName: ${name}\nEmail: ${email}\n\n${message}\n\nHit reply to write back.`
     });
@@ -130,7 +133,7 @@ async function contact(request, env) {
     const first = name.split(' ')[0];
     await send(env.RESEND_API_KEY, {
       from: FROM, to: [email], reply_to: TO,
-      subject: `Hi hi ${first}, got ur msg ✦`,
+      subject: `Hi hi ${first}, got ur msg`,
       html: thanksHtml(first, message, today()),
       text: `Hi hi, ${first}.\n\nGot ur msg. Thank u for reaching out. I read every single one myself, no bots, n I'll write back soon.\n\nIn the meantime, come say hi on IG: instagram.com/torikumre\n\nTori\ncreating 25/8 · torikumre.com · @torikumre`
     });
