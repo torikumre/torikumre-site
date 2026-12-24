@@ -116,6 +116,16 @@
       if (holder.__dc) return;
       holder.__dc = new Instance(holder.getAttribute('data-child'), holder, {});
     });
+    // iOS Safari only fires taps on elements that have their own click handler (SVG shapes especially),
+    // so give every clickable element a direct handler instead of relying on the document listener alone.
+    this.host.querySelectorAll('[data-ev-click]').forEach(function (el) {
+      if (el.__dcClick) return;
+      el.__dcClick = true;
+      el.addEventListener('click', function (e) {
+        var h = handlers[el.getAttribute('data-ev-click')];
+        if (h) { e.__dcDone = true; h(shim(e, el)); }
+      });
+    });
     ctx.refs.forEach(function (r) {
       var sel = r[1];
       var live = self.host.contains(sel) ? sel : null;
@@ -136,8 +146,10 @@
     document.addEventListener(type, function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      if (e.__dcDone) return;
       var el = t.closest('[data-ev-' + type + ']');
       if (!el) return;
+      if (type === 'click' && el.__dcClick) return;
       var h = handlers[el.getAttribute('data-ev-' + type)];
       if (h) h(shim(e, el));
     }, type.indexOf('pointer') === 0 ? { passive: true } : false);
