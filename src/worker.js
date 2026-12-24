@@ -50,8 +50,7 @@ function shell(inner, preheader = '') {
 <tr><td class="px" style="padding:20px 24px 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td width="34" style="vertical-align:middle"><img src="${SITE}/email-clock.png" width="26" height="26" alt="" style="display:block;width:26px;height:26px;border:0"></td>
-<td style="vertical-align:middle;font:400 18px/1 ${HW};color:${INK};letter-spacing:.02em">creating 25/8</td>
-<td align="right" style="vertical-align:middle"><a href="${SITE}/#contact" style="display:inline-block;background:${SKY};color:${INK};border:2px solid ${INK};border-radius:999px;font:400 16px/1 ${HW};letter-spacing:.02em;text-decoration:none;padding:9px 18px">Msg me</a></td>
+<td style="vertical-align:middle;font:400 18px/1 ${HW};color:${INK};letter-spacing:.02em">${esc(today().toLowerCase())}</td>
 </tr></table></td></tr>
 <tr><td class="px" style="padding:22px 24px 0">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
